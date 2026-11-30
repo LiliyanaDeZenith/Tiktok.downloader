@@ -3,7 +3,6 @@
 <p align="center">
   <img src="https://i.ibb.co/BHCbJBfk/savetok-7694199220236078344-foto3.jpg" alt=". scarlett ." width="100%">
 </p>
-
 <p align="center">
   <img src="https://ibb.co.com/JWc6NC1J/savetok-7694199220236078344-foto3.jpg" alt=". scarlett ." width="100%">
 </p>
