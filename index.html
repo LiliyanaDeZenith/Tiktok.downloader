@@ -9,11 +9,13 @@
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0A0A0A">
+<style>#sk-splash{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:var(--bg,#0a0a0a);animation:sk-out .45s ease 5s forwards}#sk-splash img{width:132px;height:132px;border-radius:28px;object-fit:cover;animation:sk-pop 1.1s ease-in-out infinite alternate}.sk-wait{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--mut);animation:sk-out .3s ease 5s forwards}.bar nav{animation:sk-nav .3s ease 5s backwards}@keyframes sk-out{to{opacity:0;visibility:hidden}}@keyframes sk-nav{from{opacity:0;pointer-events:none}}@keyframes sk-pop{to{transform:scale(1.06)}}@media (prefers-reduced-motion:reduce){#sk-splash img{animation:none}}</style>
 </head>
 <body>
+<div id="sk-splash" aria-hidden="true"><img src="https://i.ibb.co/p6xd7p71/6054fa4051a1bf1021c3f9f8c6c0f012.jpg" alt="" width="132" height="132"></div>
 <header class="bar">
 <b class="logo">Save<span>Tok</span></b>
-<nav><select id="lang" aria-label="Language"></select><button class="btn sm" id="theme" aria-label="Theme">◐</button><button class="btn sm" id="auth"></button></nav>
+<nav><select id="lang" aria-label="Language"></select><button class="btn sm" id="theme" aria-label="Theme">◐</button><button class="btn sm" id="auth"></button></nav><span class="sk-wait" role="status">Tungguin sebentar ya…</span>
 </header>
 <main class="wrap">
 <section class="hero">
@@ -48,5 +50,6 @@
 <div id="toast" role="status"></div>
 <script src="script.js"></script>
 <script src="whatsapp-share.js"></script>
+<script src="pengaturan.js"></script>
 </body>
 </html>
