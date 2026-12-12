@@ -1,4 +1,4 @@
-SaveTok: pengaturan baru, splash, layar Masuk/Daftar
+SaveTok: update pengaturan (banner, tema Cloude, sponsor Cloude, animasi, pemutar Artefak, iklan Premium)
 
 Extract ZIP ini dulu (GitHub tidak membuka ZIP), lalu upload ke repo:
 - index.html     -> WAJIB, timpa yang lama
@@ -7,5 +7,6 @@ Extract ZIP ini dulu (GitHub tidak membuka ZIP), lalu upload ke repo:
 
 script.js TIDAK ikut karena tidak berubah. Tetap pakai script.js yang sudah ada di repo.
 
-Ganti banner web: buka pengaturan.js, cari BANNER2 (baris 12),
-isi src dengan link gambar atau mp4, dan href dengan link tujuan.
+Yang bisa diganti di pengaturan.js:
+- BANNER2 (baris 13): src = link gambar/mp4 banner, href = link tujuan (kosongkan kalau tidak perlu)
+- AD_LINK (baris 427): link TikTok untuk iklan Premium

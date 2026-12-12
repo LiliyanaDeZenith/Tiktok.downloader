@@ -7,9 +7,10 @@
 
   /* ---- bisa diganti ---- */
   const DEV = '@liliyana.chan';
+  const PLAY = 'https://play.google.com/store/apps/details?id=com.anthropic.claude';
   const ICON = 'https://i.ibb.co/p6xd7p71/6054fa4051a1bf1021c3f9f8c6c0f012.jpg';
   const API_EP = 'https://www.tikwm.com/api/?hd=1&url=';
-  const BANNER2 = { src: 'https://videotour1.com/videos/1791884903568-c7254efa-ff1e-47d1-b8bc-fc07d85edf2f.mp4', href: '' }; // banner web ke-2 (gambar atau mp4)
+  const BANNER2 = { src: 'https://i.ibb.co/vCchmLzM/62596ca64f6f7b27a9dbc17317163c8d.jpg', href: '' }; // banner di pengaturan (gambar atau mp4)
 
   /* ---- teks (id + en; bahasa lain otomatis pakai English seperti teks lain di web ini) ---- */
   [
@@ -32,7 +33,11 @@
     ['acc', 'Akun', 'Account'], ['bwg', 'Banner Web', 'Web banner'], ['look', 'Tampilan', 'Appearance'], ['keys', 'Api Keys', 'API keys'], ['help', 'Bantuan', 'Help'],
     ['faq', 'FAQ', 'FAQ'], ['trb', 'Troubleshooting', 'Troubleshooting'], ['nosp', 'Belum ada sponsor.', 'No sponsors yet.'], ['about_t', 'Tentang SaveTok', 'About SaveTok'],
     ['profile', 'Profil', 'Profile'], ['viewp', 'Lihat profil', 'View profile'], ['chban', 'Ganti banner', 'Change banner'], ['dlc', 'Total download', 'Total downloads'],
-    ['bnerr', 'Gambarnya nggak bisa dibuka.', 'Couldn’t open that image.'], ['gate', 'Masuk dulu biar riwayat dan artefak kamu kesimpen.', 'Log in so your history and artifacts stay saved.']
+    ['bnerr', 'Gambarnya nggak bisa dibuka.', 'Couldn’t open that image.'], ['gate', 'Masuk dulu biar riwayat dan artefak kamu kesimpen.', 'Log in so your history and artifacts stay saved.'],
+    ['theme', 'Tema', 'Theme'], ['th_def', 'Default', 'Default'], ['th_def_s', 'Merah khas SaveTok', 'SaveTok’s signature red'],
+    ['th_cl', 'Cloude', 'Cloude'], ['th_cl_s', 'Hangat dan bersih, ala Cloude AI', 'Warm and clean, Cloude AI style'], ['sp_s', 'Download Cloude di Play Store', 'Get Cloude on Google Play'],
+    ['verr', 'Gagal dimuat. Ketuk untuk coba lagi.', 'Couldn’t load. Tap to retry.'], ['skip', 'Lewati', 'Skip'],
+    ['adtag', 'Iklan · ketuk untuk buka video', 'Ad · tap to open the video'], ['adopen', 'Buka video iklan', 'Open the ad video'], ['snd', 'Suara', 'Sound']
   ].forEach(([k, id, en]) => { D.id['sk_' + k] = id; D.en['sk_' + k] = en; });
   const T = (k) => t('sk_' + k);
 
@@ -51,6 +56,9 @@
     user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5V22h16"/>', fix: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.1-.6-.6-2.1z"/>',
+    theme: '<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.5-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.4-10-8.4z"/>',
+    cl: '<path d="M2.5 12h19M3.8 7.3l16.4 9.4M7.3 3.8l9.4 16.4M12 2.5v19M16.7 3.8L7.3 20.2M20.2 7.3L3.8 16.7"/>', ext: '<path d="M7 17L17 7M8 7h9v9"/>',
+    vol: '<path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>', mute: '<path d="M11 5L6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6"/>',
     go: '<path d="M9 18l6-6-6-6"/>', back: '<path d="M15 18l-6-6 6-6"/>', x: '<path d="M18 6L6 18M6 6l12 12"/>', chk: '<path d="M20 6L9 17l-5-5"/>'
   };
   const svg = (n, c = '') => `<svg class="sk-i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
@@ -110,7 +118,71 @@
 .sk-sic img{width:100%;height:100%;object-fit:cover}
 .sk-gate{margin:26px 0 4px;text-align:center}.sk-gate img{width:72px;height:72px;border-radius:13%;object-fit:cover}.sk-gate p{margin:10px 0 0;color:var(--mut);font-size:14px}
 dialog.lx{inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,calc((100% - 560px)/2)) 24px}
-dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;box-shadow:none;padding-left:0;padding-right:0}`;
+dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;box-shadow:none;padding-left:0;padding-right:0}
+.sk-row{text-decoration:none}
+.sk-ban.img{aspect-ratio:auto}.sk-ban.img img{height:auto}
+.sk-sic.sk-cl{background:#c6613f}.sk-cl .sk-i{width:24px;height:24px;color:#fff}
+.sk-dot{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+@keyframes sk-sheet{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes sk-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sk-kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+@keyframes sk-grad{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes sk-ring{0%{transform:scale(.92);opacity:.55}100%{transform:scale(1.4);opacity:0}}
+@keyframes sk-spin{to{transform:rotate(360deg)}}
+@keyframes sk-shine{to{background-position:200% 0}}
+.sk-st[open]{animation:sk-sheet .34s cubic-bezier(.2,.8,.2,1)}
+.sk-go .sk-body>*{animation:sk-rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*30ms)}
+.sk-row,.sk-hi{transition:background-color .18s}
+.sk-row:active,.sk-hi:active{background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.sk-row .sk-i{transition:transform .28s cubic-bezier(.34,1.56,.64,1),color .2s}
+.sk-row:active .sk-i:first-child{transform:scale(.86)}
+.sk-row:hover .sk-i:last-child,.sk-row:focus-visible .sk-i:last-child{transform:translateX(3px)}
+.sk-sw:after{transition:transform .38s cubic-bezier(.34,1.56,.64,1)}
+.sk-ban.img img{animation:sk-kb 18s ease-in-out infinite alternate}
+.sk-bn:not([style]),.sk-pbn:not([style]){background-size:220% 220%;animation:sk-grad 9s ease infinite}
+.sk-av{position:relative}.sk-av:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--ac);opacity:0;animation:sk-ring 2.6s ease-out infinite}
+.sk-cl svg{animation:sk-spin 16s linear infinite}
+.sk-tile{transition:transform .2s}.sk-tile:active{transform:scale(.97)}
+.logo span{background:linear-gradient(90deg,var(--ac),#ff9db0,var(--ac)) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sk-shine 5s linear infinite}
+.btn{transition:transform .12s ease,opacity .2s}.btn:active:not(:disabled){transform:scale(.97)}
+#dxb{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}#dxb:hover,#dxb:active{transform:rotate(90deg)}
+#res .card{animation:sk-rise .5s cubic-bezier(.2,.8,.2,1) both}
+.hero>*{animation:sk-rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:4.7s}
+@media (prefers-reduced-motion:reduce){.sk-st,.sk-st *,.sk-vw *,.sk-adskip,.logo span,.hero>*,#res .card,#dxb,.btn,.sk-ban img{animation:none!important;transition:none!important}}
+html[data-skin=cloude]{--bg:#faf9f5;--card:#fff;--tx:#1f1e1d;--mut:#6f6e68;--bd:#e6e3d8;--ac:#c6613f;color-scheme:light}
+html[data-skin=cloude][data-theme=dark]{--bg:#262624;--card:#30302e;--tx:#faf9f5;--mut:#a9a69c;--bd:#42413d;--ac:#d97757;color-scheme:dark}
+@media (prefers-color-scheme:dark){html[data-skin=cloude]:not([data-theme=light]){--bg:#262624;--card:#30302e;--tx:#faf9f5;--mut:#a9a69c;--bd:#42413d;--ac:#d97757;color-scheme:dark}}
+html[data-skin=cloude] h1,html[data-skin=cloude] h2,html[data-skin=cloude] h3,html[data-skin=cloude] .logo,html[data-skin=cloude] .sk-h{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:500;letter-spacing:-.01em}
+html[data-skin=cloude] .logo span{background-image:linear-gradient(90deg,var(--ac),#e8a27f,var(--ac))}
+html[data-skin=cloude] .card,html[data-skin=cloude] .box{box-shadow:0 1px 2px rgba(31,30,29,.05),0 10px 28px rgba(31,30,29,.06)}
+html[data-skin=cloude] input,html[data-skin=cloude] textarea,html[data-skin=cloude] select{border-radius:14px}
+html[data-skin=cloude] .btn{border-radius:12px}
+html.sk-fade *{transition:background-color .4s ease,color .4s ease,border-color .4s ease!important}
+.sk-tile:before{content:"";position:absolute;top:8px;right:8px;z-index:1;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
+.sk-tile:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
+.sk-tile i{z-index:1}
+.sk-vw{inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000;color:#fff;overflow:hidden}
+.sk-vw[open]{animation:sk-sheet .3s cubic-bezier(.2,.8,.2,1)}
+.sk-vl{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}.sk-vl::-webkit-scrollbar{display:none}
+.sk-vi{position:relative;height:100%;overflow:hidden;background:#000;scroll-snap-align:start;scroll-snap-stop:always}
+.sk-vp,.sk-vv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sk-vp{opacity:.9}
+.sk-vs{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;opacity:0;animation:sk-spin .8s linear infinite}
+.sk-vi.ld .sk-vs{opacity:1}
+.sk-vi.er:after,.sk-vi.ps:after{content:"";position:absolute;left:50%;top:50%;margin:-24px 0 0 -16px;border-style:solid;border-width:24px 0 24px 40px;border-color:transparent transparent transparent rgba(255,255,255,.85)}
+.sk-vi.er:after{content:attr(data-er);margin:30px 0 0;width:max-content;max-width:80%;transform:translateX(-50%);border:0;font-size:14px;text-align:center}
+.sk-vc{position:absolute;left:14px;right:70px;bottom:calc(22px + env(safe-area-inset-bottom,0px));text-shadow:0 1px 4px #000;pointer-events:none}
+.sk-vc b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}.sk-vc small{display:block;margin-top:4px;color:#fff;opacity:.8}
+.sk-vb{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}.sk-vb u{display:block;width:0;height:100%;background:#fff;text-decoration:none}
+.sk-vx,.sk-vm{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.4);cursor:pointer}
+.sk-vx{left:12px}.sk-vm{right:12px}.sk-vx .sk-i,.sk-vm .sk-i{color:#fff}
+dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000;color:#fff;overflow:hidden}
+.sk-adv{position:relative;width:100%;height:100%}
+.sk-advid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.sk-adtap{position:absolute;inset:0;z-index:1;cursor:pointer}
+.sk-adskip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:3;padding:9px 16px;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font:inherit;font-weight:600;cursor:pointer;animation:sk-rise .35s both}
+.sk-adskip[hidden]{display:none}
+.sk-adtag{position:absolute;left:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:2;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;pointer-events:none}`;
   document.head.append(sty);
 
   const dlg = document.createElement('dialog');
@@ -120,6 +192,18 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 
   let page = 'main', am = 'in', CODES = [], gate = false;
   const logged = () => S.g('cur', null);
+  const skin = () => S.g('skin', 'default');
+  const syncMeta = () => {
+    const m = document.querySelector('meta[name="theme-color"]'); if (!m) return;
+    setTimeout(() => { m.content = skin() === 'cloude' ? (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#faf9f5') : '#0A0A0A'; }, 60);
+  };
+  const setSkin = (k, quiet) => {
+    const h = document.documentElement;
+    if (!quiet) { h.classList.add('sk-fade'); setTimeout(() => h.classList.remove('sk-fade'), 500); }
+    if (k === 'cloude') h.dataset.skin = 'cloude'; else delete h.dataset.skin;
+    S.s('skin', k); syncMeta();
+  };
+  const setSw = (b, on) => { const w = b.querySelector('.sk-sw'); if (w) w.classList.toggle('on', on); b.setAttribute('aria-checked', on); };
   const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
   const row = (a, ic, label, sub, end, attrs) =>
     `<button type="button" class="sk-row" data-a="${a}"${attrs || ''}>${svg(ic)}<span class="sk-t"><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${end === undefined ? svg('go') : end}</button>`;
@@ -128,8 +212,8 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
     if (!BANNER2.src) return '';
     const m = /\.(mp4|webm)(\?|#|$)/i.test(BANNER2.src)
       ? `<video src="${esc(BANNER2.src)}#t=0.001" muted loop autoplay playsinline preload="auto"></video>`
-      : `<img src="${esc(BANNER2.src)}" alt="" loading="lazy">`;
-    return `<div class="sk-ban">${BANNER2.href ? `<a href="${esc(BANNER2.href)}" target="_blank" rel="noopener">${m}</a>` : m}</div>`;
+      : `<img src="${esc(BANNER2.src)}" alt="">`;
+    return `<div class="sk-ban${/\.(mp4|webm)(\?|#|$)/i.test(BANNER2.src) ? '' : ' img'}">${BANNER2.href ? `<a href="${esc(BANNER2.href)}" target="_blank" rel="noopener">${m}</a>` : m}</div>`;
   };
   const empty = (m) => `<p class="mut" style="margin:20px 0 0">${esc(m)}</p>`;
 
@@ -142,7 +226,7 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
         : row('in', 'user', T('in'));
       return `<div class="sk-g">${esc(T('acc'))}</div>` + acct
         + row('dev', 'user', T('dev'), DEV, `<span class="sk-v">${esc(T('copy'))}</span>`)
-        + `<div class="sk-g">${esc(T('bwg'))}</div>` + banner()
+        + banner()
         + `<div class="sk-g">${esc(T('menu'))}</div>`
         + row('luxe', 'luxe', 'Luxe', T('luxe_s'))
         + row('batch', 'batch', t('bat'), T('batch_s'))
@@ -151,6 +235,7 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
         + row('art', 'art', T('art'), T('art_s'))
         + `<div class="sk-g">${esc(T('look'))}</div>`
         + row('dark', 'dark', T('dark'), T('dark_s'), sw(dk), ` role="switch" aria-checked="${dk}"`)
+        + row('theme', 'theme', T('theme'), '', `<span class="sk-v">${esc(T(skin() === 'cloude' ? 'th_cl' : 'th_def'))}</span>${svg('go')}`)
         + row('lang', 'lang', T('lang'), '', `<span class="sk-v">${esc(LN[L] || L)}</span>${svg('go')}`)
         + `<div class="sk-g">${esc(T('keys'))}</div>` + row('api', 'api', T('api'), T('api_s'))
         + `<div class="sk-g">${esc(T('help'))}</div>`
@@ -197,9 +282,12 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
         + `<p class="mut" style="margin:18px 0 0">${esc(t('foot'))}</p>`;
     },
     sp() {
-      const h = document.querySelector('h2[data-i="sp"]'), sec = h && h.closest('section'), g = sec && sec.querySelector('.spn');
-      if (!g || !g.children.length) return empty(T('nosp'));
-      return [...g.children].map((d) => { const i = d.querySelector('i'), b = d.querySelector('b'); return `<div class="sk-spr"><span class="sk-sic">${i ? i.innerHTML : ''}</span><b>${esc(b ? b.textContent : '')}</b></div>`; }).join('');
+      return `<a class="sk-row" href="${PLAY}" target="_blank" rel="noopener"><span class="sk-sic sk-cl">${svg('cl')}</span><span class="sk-t"><b>Cloude AI</b><small>${esc(T('sp_s'))}</small></span>${svg('ext')}</a>`;
+    },
+    theme() {
+      const cur = skin();
+      const r = (k, name, sub, color) => `<button type="button" class="sk-row" data-a="K:${k}"><span class="sk-dot" style="background:${color}"></span><span class="sk-t"><b>${esc(name)}</b><small>${esc(sub)}</small></span>${cur === k ? svg('chk', 'ok') : ''}</button>`;
+      return r('default', T('th_def'), T('th_def_s'), '#fe2c55') + r('cloude', T('th_cl'), T('th_cl_s'), '#c6613f');
     },
     auth() {
       const up = am === 'up';
@@ -210,15 +298,17 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
         + `<p class="sk-err" role="alert"></p><button type="submit" class="sk-btn">${esc(up ? T('reg') : T('login'))}</button>`;
     }
   };
-  const TITLE = { main: 'title', lang: 'lang', api: 'api', hist: 'hist', art: 'art', faq: 'faq', trb: 'trb', how: 'how', sp: 'sp', prof: 'profile', about: 'about_t' };
+  const TITLE = { main: 'title', lang: 'lang', api: 'api', hist: 'hist', art: 'art', faq: 'faq', trb: 'trb', theme: 'theme', how: 'how', sp: 'sp', prof: 'profile', about: 'about_t' };
 
-  function render() {
+  function render(anim) {
     const title = page === 'auth' ? T(am === 'up' ? 'reg' : 'login') : T(TITLE[page]);
+    dlg.classList.toggle('sk-go', !!anim);
     dlg.innerHTML = `<div class="sk-top"><button type="button" class="sk-ib" data-a="back" aria-label="${esc(T('back'))}"${page === 'main' || (gate && page === 'auth') ? ' style="visibility:hidden"' : ''}>${svg('back')}</button>`
       + `<b class="sk-h">${esc(title)}</b><button type="button" class="sk-ib" data-a="close" aria-label="${esc(T('close'))}">${svg('x')}</button></div>`
       + `<div class="sk-body">${page === 'auth' ? `<form novalidate>${PAGES.auth()}</form>` : PAGES[page]()}</div>`;
+    if (anim) [...dlg.querySelector('.sk-body').children].forEach((e, i) => e.style.setProperty('--i', Math.min(i, 16)));
   }
-  const show = (p, m) => { page = p; if (m) am = m; render(); if (!dlg.open) { dlg.showModal(); if (gate) document.activeElement.blur(); } }; // layar awal: tanpa lingkaran fokus di tombol ✕
+  const show = (p, m) => { page = p; if (m) am = m; render(true); if (!dlg.open) { dlg.showModal(); if (gate) document.activeElement.blur(); } }; // layar awal: tanpa lingkaran fokus di tombol ✕
   const later = (fn) => { dlg.close(); fn(); }; // tutup pengaturan, lalu jalankan aksi di halaman utama
   const copy = async (s) => {
     try { await navigator.clipboard.writeText(s); return true; } catch (_) { /* coba cara lama */ }
@@ -228,15 +318,6 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
     ta.remove(); return ok;
   };
 
-  async function playTile(btn, i) {
-    const x = S.g(hk(), [])[i]; if (!x) return;
-    btn.disabled = true;
-    try {
-      const d = await api(x.url);
-      const m = d.images && d.images.length ? `<img src="${esc(d.images[0])}" alt="">` : `<video src="${esc(ab(d.play))}" controls autoplay playsinline></video>`;
-      btn.outerHTML = `<div class="sk-tile">${m}</div>`;
-    } catch (e) { btn.disabled = false; toast(t(e.message === 'net' ? 'e_net' : 'e_api')); }
-  }
 
   async function submit() {
     const q = (s) => dlg.querySelector(s), err = (m) => { q('.sk-err').textContent = m; };
@@ -266,11 +347,12 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
     const a = b.dataset.a;
     if (a === 'close') dlg.close();
     else if (a === 'back') show('main');
-    else if (['lang', 'api', 'hist', 'art', 'faq', 'trb', 'how', 'sp', 'about'].includes(a)) show(a);
+    else if (['lang', 'api', 'hist', 'art', 'faq', 'trb', 'how', 'sp', 'about', 'theme'].includes(a)) show(a);
     else if (a === 'prof') { if (logged()) show('prof'); }
     else if (a.startsWith('L:')) { const s = $('#lang'); s.value = a.slice(2); s.dispatchEvent(new Event('change')); show('main'); }
-    else if (a === 'dark') { $('#theme').click(); render(); }
-    else if (a === 'auto') { S.s('auto', !S.g('auto', false)); render(); }
+    else if (a === 'dark') { $('#theme').click(); setSw(b, isDark()); syncMeta(); }
+    else if (a === 'auto') { const v = !S.g('auto', false); S.s('auto', v); setSw(b, v); }
+    else if (a.startsWith('K:')) { setSkin(a.slice(2)); render(); }
     else if (a === 'luxe') later(() => { const q = document.querySelector('dialog.lx'); if (q && !q.open) q.showModal(); });
     else if (a === 'batch') later(() => { setMode('batch'); scrollTo({ top: 0, behavior: 'smooth' }); $('#ub').focus(); });
     else if (a === 'pfban') dlg.querySelector('#sk-pf').click();
@@ -278,11 +360,99 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
     else if (a.startsWith('cp:')) { if (await copy(CODES[+a.slice(3)])) toast(T('copied')); }
     else if (a.startsWith('h:')) later(() => { const x = S.g(hk(), [])[+a.slice(2)]; if (x) { setMode('single'); $('#u').value = x.url; scrollTo({ top: 0, behavior: 'smooth' }); go(); } });
     else if (a === 'hclear') { S.s(hk(), []); renderHist(); render(); }
-    else if (a.startsWith('v:')) playTile(b, +a.slice(2));
+    else if (a.startsWith('v:')) openViewer(+a.slice(2));
     else if (a.startsWith('m:')) { am = a.slice(2); render(); }
     else if (a === 'in') show('auth', 'in');
     else if (a === 'out') { S.s('cur', null); refresh(); toast(T('bye')); show('main'); }
   });
+
+  /* ---- Artefak: pemutar layar penuh ala TikTok (geser atas/bawah, ketuk = jeda/putar) ---- */
+  const vw = document.createElement('dialog');
+  vw.className = 'sk-vw'; document.body.append(vw);
+  let vq = Promise.resolve(), vmuted = false, vcur = -1, vobs = null;
+  vw.addEventListener('close', () => { if (vobs) vobs.disconnect(); vw.querySelectorAll('video').forEach((v) => v.pause()); vw.innerHTML = ''; vcur = -1; });
+  const vEnsure = (i, pre) => {
+    const sec = vw.querySelector(`.sk-vi[data-i="${i}"]`); if (!sec) return Promise.resolve();
+    if (sec._p) { const v0 = sec.querySelector('video'); if (v0 && !pre) v0.preload = 'auto'; return sec._p; }
+    const x = S.g(hk(), [])[i]; sec.classList.add('ld'); sec.classList.remove('er');
+    return (sec._p = (vq = vq.then(async () => {
+      try {
+        const d = await api(x.url);
+        if (d.images && d.images.length) { const m = new Image(); m.className = 'sk-vv'; m.src = d.images[0]; sec.querySelector('.sk-vp').after(m); sec.classList.remove('ld'); return; }
+        const v = document.createElement('video');
+        v.className = 'sk-vv'; v.src = ab(d.play); v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = pre ? 'metadata' : 'auto'; v.muted = vmuted;
+        v.addEventListener('timeupdate', () => { const u = sec.querySelector('.sk-vb u'); if (u && v.duration) u.style.width = (v.currentTime / v.duration * 100) + '%'; });
+        v.addEventListener('loadeddata', () => sec.classList.remove('ld'));
+        v.addEventListener('error', () => { sec.classList.remove('ld'); sec.classList.add('er'); sec._p = null; });
+        sec.querySelector('.sk-vp').after(v);
+      } catch (e) { sec.classList.remove('ld'); sec.classList.add('er'); sec._p = null; }
+    })));
+  };
+  async function vActivate(i) {
+    if (i === vcur) return; vcur = i;
+    vw.querySelectorAll('.sk-vi').forEach((n, j) => { const v = n.querySelector('video'); if (v && j !== i) v.pause(); });
+    await vEnsure(i);
+    if (vcur !== i) return;
+    const v = vw.querySelector(`.sk-vi[data-i="${i}"] video`);
+    if (v) { v.muted = vmuted; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); }
+    vEnsure(i + 1, true);
+  }
+  function openViewer(start) {
+    const h = S.g(hk(), []); if (!h[start]) return;
+    vw.innerHTML = `<button type="button" class="sk-vx" data-v="x" aria-label="${esc(T('close'))}">${svg('back')}</button>`
+      + `<button type="button" class="sk-vm" data-v="m" aria-label="${esc(T('snd'))}">${svg(vmuted ? 'mute' : 'vol')}</button><div class="sk-vl">`
+      + h.map((x, i) => `<section class="sk-vi" data-i="${i}" data-er="${esc(T('verr'))}"><img class="sk-vp" src="${esc(x.cover)}" alt="" onerror="this.style.visibility='hidden'"><div class="sk-vs"></div>`
+        + `<div class="sk-vc"><b>${esc(x.title || '')}</b><small>${esc(new Date(x.ts).toLocaleDateString(L))}</small></div><i class="sk-vb"><u></u></i></section>`).join('') + '</div>';
+    vw.showModal();
+    const list = vw.querySelector('.sk-vl'), items = [...list.children];
+    vcur = -1; if (vobs) vobs.disconnect();
+    vobs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > 0.6) vActivate(+e.target.dataset.i); }), { root: list, threshold: [0.6] });
+    items.forEach((n) => vobs.observe(n));
+    items[start].scrollIntoView({ block: 'start' });
+  }
+  vw.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-v]');
+    if (b) {
+      if (b.dataset.v === 'x') vw.close();
+      else { vmuted = !vmuted; vw.querySelectorAll('video').forEach((v) => { v.muted = vmuted; }); b.innerHTML = svg(vmuted ? 'mute' : 'vol'); }
+      return;
+    }
+    const sec = e.target.closest('.sk-vi'); if (!sec) return;
+    if (sec.classList.contains('er')) { vEnsure(+sec.dataset.i).then(() => { vcur = -1; vActivate(+sec.dataset.i); }); return; }
+    const v = sec.querySelector('video'); if (!v) return;
+    if (v.paused) { v.play().catch(() => {}); sec.classList.remove('ps'); } else { v.pause(); sec.classList.add('ps'); }
+  });
+
+  /* ---- Iklan Premium: video TikTok, ketuk = buka link videonya, "Lewati" muncul di kanan atas setelah video selesai ---- */
+  const AD_LINK = 'https://vt.tiktok.com/ZSGr5chhY/';
+  let adData = null;
+  const adLoad = () => adData || (adData = api(AD_LINK).catch((e) => { adData = null; throw e; }));
+  function enhanceAd(ad) {
+    const fin = ad.querySelector('[data-a="fin"]'); if (!fin || fin.dataset.sk) return;
+    fin.dataset.sk = '1';
+    [...ad.children].forEach((c) => { c.style.display = 'none'; }); // sembunyikan tampilan iklan game lama, alur hitungan & selesai tetap pakai punya web
+    ad.classList.add('sk-adfull');
+    const box = document.createElement('div'); box.className = 'sk-adv';
+    box.innerHTML = `<div class="sk-adtap" data-sk="open" role="button" tabindex="0" aria-label="${esc(T('adopen'))}"></div>`
+      + `<button type="button" class="sk-adskip" data-a="fin" hidden>${esc(T('skip'))} ›</button><small class="sk-adtag">${esc(T('adtag'))}</small><i class="sk-vb"><u></u></i>`;
+    ad.append(box);
+    const skip = () => { box.querySelector('.sk-adskip').hidden = false; };
+    adLoad().then((d) => {
+      const v = document.createElement('video');
+      v.className = 'sk-advid'; v.src = ab(d.play); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+      v.addEventListener('ended', skip);
+      v.addEventListener('error', () => setTimeout(skip, 4000));
+      v.addEventListener('timeupdate', () => { const u = box.querySelector('.sk-vb u'); if (u && v.duration) u.style.width = (v.currentTime / v.duration * 100) + '%'; });
+      box.prepend(v);
+      v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    }, () => setTimeout(skip, 4000));
+  }
+  new MutationObserver(() => { const f = document.querySelector('dialog[open] [data-a="fin"]'); if (f) enhanceAd(f.closest('dialog')); })
+    .observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-sk="open"]')) window.open(AD_LINK, '_blank', 'noopener'); });
+  document.addEventListener('close', (e) => {
+    if (e.target.classList && e.target.classList.contains('sk-adfull')) e.target.querySelectorAll('video').forEach((v) => { v.pause(); v.removeAttribute('src'); v.load(); });
+  }, true);
 
   /* ---- sambungkan ke tombol yang sudah ada ---- */
   const gear = $('#dxb');
@@ -298,7 +468,8 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
   const _applyLang = applyLang;
   applyLang = () => { _applyLang(); if (dlg.open) render(); moveOut(); };
   applyLang();
-  const spl = $('#sk-splash p'); if (spl) spl.textContent = T('wait');
+  const spl = $('#sk-splash .sk-wt'); if (spl) spl.textContent = T('wait');
+  if (skin() === 'cloude') setSkin('cloude', true);
 
   /* ---- auto download: begitu hasil link muncul, tombol Tanpa Watermark (atau Simpan semua foto) ditekan otomatis ---- */
   const res = $('#res');
