@@ -7,6 +7,7 @@
 
   /* ---- bisa diganti ---- */
   const DEV = '@liliyana.chan';
+  const ICON = 'https://i.ibb.co/p6xd7p71/6054fa4051a1bf1021c3f9f8c6c0f012.jpg';
   const API_EP = 'https://www.tikwm.com/api/?hd=1&url=';
   const BANNER2 = { src: 'https://videotour1.com/videos/1791884903568-c7254efa-ff1e-47d1-b8bc-fc07d85edf2f.mp4', href: '' }; // banner web ke-2 (gambar atau mp4)
 
@@ -18,7 +19,7 @@
     ['batch_s', 'Download banyak link sekaligus', 'Download many links at once'],
     ['api', 'API Keys Downloader', 'Downloader API keys'], ['api_s', 'Kode API, tinggal salin', 'API code, ready to copy'],
     ['auto', 'Auto download', 'Auto download'], ['auto_s', 'Link jadi, langsung kesimpen', 'Saves as soon as the link is ready'],
-    ['hist', 'History', 'History'], ['sp', 'Sponsor', 'Sponsors'], ['how', 'Cara Gunakan', 'How to use'],
+    ['hist', 'Riwayat', 'History'], ['sp', 'Sponsor', 'Sponsors'], ['how', 'Cara Gunakan', 'How to use'],
     ['art', 'Artefak', 'Artifacts'], ['art_s', 'Video dari history kamu', 'Videos from your history'],
     ['dev', 'Akun TikTok developer', 'Developer TikTok account'], ['out', 'Keluar', 'Log out'], ['in', 'Masuk / Daftar', 'Log in / Sign up'],
     ['login', 'Masuk', 'Log in'], ['reg', 'Daftar', 'Sign up'], ['pw2', 'Ulangi password', 'Repeat password'],
@@ -26,8 +27,12 @@
     ['copy', 'Salin', 'Copy'], ['copied', 'Udah disalin ✓', 'Copied ✓'],
     ['note', 'Tanpa API key. Batas gratis: 1 request per detik.', 'No API key needed. Free limit: 1 request per second.'],
     ['ep', 'Endpoint', 'Endpoint'], ['noart', 'Belum ada video. Download dulu, nanti muncul di sini.', 'No videos yet. Download one and it shows up here.'],
-    ['tap', 'Ketuk video untuk memutar', 'Tap a video to play it'], ['wait', 'Tungguin sebentar ya…', 'Hang on a sec…'],
-    ['back', 'Kembali', 'Back'], ['close', 'Tutup', 'Close']
+    ['tap', 'Ketuk video untuk memutar', 'Tap a video to play it'], ['wait', 'Tunggu ya', 'Please wait'],
+    ['back', 'Kembali', 'Back'], ['close', 'Tutup', 'Close'],
+    ['acc', 'Akun', 'Account'], ['bwg', 'Banner Web', 'Web banner'], ['look', 'Tampilan', 'Appearance'], ['keys', 'Api Keys', 'API keys'], ['help', 'Bantuan', 'Help'],
+    ['faq', 'FAQ', 'FAQ'], ['trb', 'Troubleshooting', 'Troubleshooting'], ['nosp', 'Belum ada sponsor.', 'No sponsors yet.'], ['about_t', 'Tentang SaveTok', 'About SaveTok'],
+    ['profile', 'Profil', 'Profile'], ['viewp', 'Lihat profil', 'View profile'], ['chban', 'Ganti banner', 'Change banner'], ['dlc', 'Total download', 'Total downloads'],
+    ['bnerr', 'Gambarnya nggak bisa dibuka.', 'Couldn’t open that image.'], ['gate', 'Masuk dulu biar riwayat dan artefak kamu kesimpen.', 'Log in so your history and artifacts stay saved.']
   ].forEach(([k, id, en]) => { D.id['sk_' + k] = id; D.en['sk_' + k] = en; });
   const T = (k) => t('sk_' + k);
 
@@ -45,6 +50,7 @@
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
     user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5V22h16"/>', fix: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.1-.6-.6-2.1z"/>',
     go: '<path d="M9 18l6-6-6-6"/>', back: '<path d="M15 18l-6-6 6-6"/>', x: '<path d="M18 6L6 18M6 6l12 12"/>', chk: '<path d="M20 6L9 17l-5-5"/>'
   };
   const svg = (n, c = '') => `<svg class="sk-i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
@@ -83,15 +89,36 @@
 .sk-tile{position:relative;aspect-ratio:9/14;overflow:hidden;padding:0;border:0;border-radius:10px;background:#000;color:#fff;cursor:pointer}
 .sk-tile img,.sk-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sk-tile i{position:absolute;left:8px;right:8px;bottom:8px;font-style:normal;font-size:12px;text-align:left;text-shadow:0 1px 3px #000}
-@media (prefers-reduced-motion:reduce){.sk-sw,.sk-sw:after{transition:none}}`;
+@media (prefers-reduced-motion:reduce){.sk-sw,.sk-sw:after{transition:none}}
+.bar nav>#lang,.bar nav>#theme,.bar nav>#auth{display:none}
+.sk-hide{display:none!important}
+.sk-prof{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sk-bn,.sk-pbn{display:block;background:linear-gradient(135deg,var(--ac),#6c5ce7) center/cover}
+.sk-bn{height:92px;margin-top:10px;border-radius:12px}
+.sk-me{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.sk-av{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--ac);color:#fff;font-weight:700;text-transform:uppercase}
+.sk-pbn{height:140px;margin-top:16px;border-radius:12px}
+.sk-pme{display:flex;align-items:center;gap:12px;margin:-26px 0 8px 12px}
+.sk-pme .sk-av{width:64px;height:64px;font-size:24px;border:3px solid var(--bg)}
+.sk-pme .sk-t{padding-top:26px}
+.sk-st details{margin:0;padding:12px 0;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none}
+.sk-st summary{font-weight:600}.sk-st details p{margin:8px 0 0;color:var(--mut)}
+.sk-ol{margin:16px 0 0;padding-left:22px}.sk-ol li{padding:8px 0;line-height:1.5}
+.sk-fr{padding:12px 0;border-bottom:1px solid var(--bd)}.sk-fr b,.sk-fr small{display:block}.sk-fr small{margin-top:2px}
+.sk-spr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.sk-sic{display:grid;place-items:center;flex:none;width:40px;height:40px;overflow:hidden;border-radius:10px;background:var(--bd);font-weight:700}
+.sk-sic img{width:100%;height:100%;object-fit:cover}
+.sk-gate{margin:26px 0 4px;text-align:center}.sk-gate img{width:72px;height:72px;border-radius:13%;object-fit:cover}.sk-gate p{margin:10px 0 0;color:var(--mut);font-size:14px}
+dialog.lx{inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,calc((100% - 560px)/2)) 24px}
+dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;box-shadow:none;padding-left:0;padding-right:0}`;
   document.head.append(sty);
 
   const dlg = document.createElement('dialog');
   dlg.className = 'sk-st'; dlg.id = 'sk-st';
   document.body.append(dlg);
-  dlg.addEventListener('close', () => { dlg.innerHTML = ''; });
+  dlg.addEventListener('close', () => { dlg.innerHTML = ''; gate = false; });
 
-  let page = 'main', am = 'in', CODES = [];
+  let page = 'main', am = 'in', CODES = [], gate = false;
   const logged = () => S.g('cur', null);
   const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
   const row = (a, ic, label, sub, end, attrs) =>
@@ -106,25 +133,29 @@
   };
   const empty = (m) => `<p class="mut" style="margin:20px 0 0">${esc(m)}</p>`;
 
+  const qa = (ix) => { const q = t('q') || []; return ix.map((i) => q[i]).filter(Boolean).map((x) => `<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join(''); };
   const PAGES = {
     main() {
-      const A = !!S.g('auto', false), dk = isDark();
-      return `<div class="sk-g">${esc(T('menu'))}</div>`
+      const A = !!S.g('auto', false), dk = isDark(), u = logged(), bn = u && S.g('pf:' + u, null);
+      const acct = u
+        ? `<button type="button" class="sk-prof" data-a="prof"><span class="sk-bn"${bn ? ` style="background-image:url('${bn}')"` : ''}></span><span class="sk-me"><span class="sk-av">${esc(u[0])}</span><span class="sk-t"><b>${esc(u)}</b><small>${esc(T('viewp'))}</small></span>${svg('go')}</span></button>`
+        : row('in', 'user', T('in'));
+      return `<div class="sk-g">${esc(T('acc'))}</div>` + acct
+        + row('dev', 'user', T('dev'), DEV, `<span class="sk-v">${esc(T('copy'))}</span>`)
+        + `<div class="sk-g">${esc(T('bwg'))}</div>` + banner()
+        + `<div class="sk-g">${esc(T('menu'))}</div>`
         + row('luxe', 'luxe', 'Luxe', T('luxe_s'))
-        + row('lang', 'lang', T('lang'), '', `<span class="sk-v">${esc(LN[L] || L)}</span>${svg('go')}`)
-        + row('dark', 'dark', T('dark'), T('dark_s'), sw(dk), ` role="switch" aria-checked="${dk}"`)
         + row('batch', 'batch', t('bat'), T('batch_s'))
-        + row('api', 'api', T('api'), T('api_s'))
         + row('auto', 'auto', T('auto'), T('auto_s'), sw(A), ` role="switch" aria-checked="${A}"`)
         + row('hist', 'hist', T('hist'))
-        + row('sp', 'sp', T('sp'))
-        + row('how', 'how', T('how'))
         + row('art', 'art', T('art'), T('art_s'))
-        + banner()
-        + `<div class="sk-g">${esc(T('aboutg'))}</div>`
-        + row('about', 'info', t('about'))
-        + row('dev', 'user', T('dev'), DEV, `<span class="sk-v">${esc(T('copy'))}</span>`)
-        + (logged() ? row('out', 'out', T('out'), logged(), '') : row('in', 'user', T('in')));
+        + `<div class="sk-g">${esc(T('look'))}</div>`
+        + row('dark', 'dark', T('dark'), T('dark_s'), sw(dk), ` role="switch" aria-checked="${dk}"`)
+        + row('lang', 'lang', T('lang'), '', `<span class="sk-v">${esc(LN[L] || L)}</span>${svg('go')}`)
+        + `<div class="sk-g">${esc(T('keys'))}</div>` + row('api', 'api', T('api'), T('api_s'))
+        + `<div class="sk-g">${esc(T('help'))}</div>`
+        + row('how', 'book', T('how')) + row('faq', 'how', T('faq')) + row('trb', 'fix', T('trb')) + row('sp', 'sp', T('sp'))
+        + `<div class="sk-g">${esc(T('aboutg'))}</div>` + row('about', 'info', t('about'));
     },
     lang() {
       return Object.keys(LN).map((k) => row('L:' + k, 'lang', LN[k], '', k === L ? svg('chk', 'ok') : '')).join('');
@@ -150,29 +181,45 @@
       return `<p class="mut" style="margin:14px 0 0">${esc(T('tap'))}</p><div class="sk-art">`
         + h.map((x, i) => `<button type="button" class="sk-tile" data-a="v:${i}"><img src="${esc(x.cover)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><i>${esc(x.title)}</i></button>`).join('') + '</div>';
     },
+    prof() {
+      const u = logged(), bn = S.g('pf:' + u, null), n = S.g(hk(), []).length;
+      return `<div class="sk-pbn"${bn ? ` style="background-image:url('${bn}')"` : ''}></div>`
+        + `<div class="sk-pme"><span class="sk-av">${esc(u[0])}</span><span class="sk-t"><b>${esc(u)}</b><small>${esc(T('dlc'))}: ${n}</small></span></div>`
+        + row('pfban', 'art', T('chban'), '', '') + '<input id="sk-pf" type="file" accept="image/*" hidden>'
+        + row('out', 'out', T('out'), '', '');
+    },
+    how() { return `<ol class="sk-ol">${t('s').map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`; },
+    faq() { return qa([2, 3]); },
+    trb() { return qa([0, 1, 4]); },
+    about() {
+      return `<p style="margin:18px 0 0;line-height:1.6">${esc(t('ab'))}</p>`
+        + t('f').map((x) => { const p = x.split('|'); return `<div class="sk-fr"><b>${esc(p[0])}</b>${p[1] ? `<small>${esc(p[1])}</small>` : ''}</div>`; }).join('')
+        + `<p class="mut" style="margin:18px 0 0">${esc(t('foot'))}</p>`;
+    },
+    sp() {
+      const h = document.querySelector('h2[data-i="sp"]'), sec = h && h.closest('section'), g = sec && sec.querySelector('.spn');
+      if (!g || !g.children.length) return empty(T('nosp'));
+      return [...g.children].map((d) => { const i = d.querySelector('i'), b = d.querySelector('b'); return `<div class="sk-spr"><span class="sk-sic">${i ? i.innerHTML : ''}</span><b>${esc(b ? b.textContent : '')}</b></div>`; }).join('');
+    },
     auth() {
       const up = am === 'up';
-      return `<div class="sk-tabs"><button type="button" data-a="m:in" class="${up ? '' : 'on'}">${esc(T('login'))}</button><button type="button" data-a="m:up" class="${up ? 'on' : ''}">${esc(T('reg'))}</button></div>`
+      return (gate ? `<div class="sk-gate"><img src="${ICON}" alt=""><p>${esc(T('gate'))}</p></div>` : '') + `<div class="sk-tabs"><button type="button" data-a="m:in" class="${up ? '' : 'on'}">${esc(T('login'))}</button><button type="button" data-a="m:up" class="${up ? 'on' : ''}">${esc(T('reg'))}</button></div>`
         + `<input id="sk-au" placeholder="${esc(t('user'))}" autocomplete="username" maxlength="20" autocapitalize="off" spellcheck="false">`
         + `<input id="sk-ap" type="password" placeholder="${esc(t('pass'))}" autocomplete="${up ? 'new-password' : 'current-password'}">`
         + (up ? `<input id="sk-ap2" type="password" placeholder="${esc(T('pw2'))}" autocomplete="new-password">` : '')
         + `<p class="sk-err" role="alert"></p><button type="submit" class="sk-btn">${esc(up ? T('reg') : T('login'))}</button>`;
     }
   };
-  const TITLE = { main: 'title', lang: 'lang', api: 'api', hist: 'hist', art: 'art' };
+  const TITLE = { main: 'title', lang: 'lang', api: 'api', hist: 'hist', art: 'art', faq: 'faq', trb: 'trb', how: 'how', sp: 'sp', prof: 'profile', about: 'about_t' };
 
   function render() {
     const title = page === 'auth' ? T(am === 'up' ? 'reg' : 'login') : T(TITLE[page]);
-    dlg.innerHTML = `<div class="sk-top"><button type="button" class="sk-ib" data-a="back" aria-label="${esc(T('back'))}"${page === 'main' ? ' style="visibility:hidden"' : ''}>${svg('back')}</button>`
+    dlg.innerHTML = `<div class="sk-top"><button type="button" class="sk-ib" data-a="back" aria-label="${esc(T('back'))}"${page === 'main' || (gate && page === 'auth') ? ' style="visibility:hidden"' : ''}>${svg('back')}</button>`
       + `<b class="sk-h">${esc(title)}</b><button type="button" class="sk-ib" data-a="close" aria-label="${esc(T('close'))}">${svg('x')}</button></div>`
       + `<div class="sk-body">${page === 'auth' ? `<form novalidate>${PAGES.auth()}</form>` : PAGES[page]()}</div>`;
   }
-  const show = (p, m) => { page = p; if (m) am = m; render(); if (!dlg.open) dlg.showModal(); };
+  const show = (p, m) => { page = p; if (m) am = m; render(); if (!dlg.open) { dlg.showModal(); if (gate) document.activeElement.blur(); } }; // layar awal: tanpa lingkaran fokus di tombol ✕
   const later = (fn) => { dlg.close(); fn(); }; // tutup pengaturan, lalu jalankan aksi di halaman utama
-  const toSection = (key) => {
-    const h = document.querySelector(`[data-i="${key}"]`);
-    if (h) scrollTo({ top: h.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth' });
-  };
   const copy = async (s) => {
     try { await navigator.clipboard.writeText(s); return true; } catch (_) { /* coba cara lama */ }
     const ta = document.createElement('textarea'); ta.value = s; ta.style.cssText = 'position:fixed;opacity:0';
@@ -200,19 +247,33 @@
     if (logged()) dlg.close(); else err($('#ae').textContent || t('e_auth'));
   }
 
+  const pickBanner = (file) => new Promise((ok, no) => {
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => { const w = Math.min(900, im.width), c = document.createElement('canvas'); c.width = w; c.height = Math.round(im.height * w / im.width); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', 0.82)); };
+      im.onerror = no; im.src = r.result;
+    };
+    r.onerror = no; r.readAsDataURL(file);
+  });
+  dlg.addEventListener('change', async (e) => {
+    if (e.target.id !== 'sk-pf' || !e.target.files[0]) return;
+    try { S.s('pf:' + logged(), await pickBanner(e.target.files[0])); render(); } catch (_) { toast(T('bnerr')); }
+  });
   dlg.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
   dlg.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a;
     if (a === 'close') dlg.close();
     else if (a === 'back') show('main');
-    else if (['lang', 'api', 'hist', 'art'].includes(a)) show(a);
+    else if (['lang', 'api', 'hist', 'art', 'faq', 'trb', 'how', 'sp', 'about'].includes(a)) show(a);
+    else if (a === 'prof') { if (logged()) show('prof'); }
     else if (a.startsWith('L:')) { const s = $('#lang'); s.value = a.slice(2); s.dispatchEvent(new Event('change')); show('main'); }
     else if (a === 'dark') { $('#theme').click(); render(); }
     else if (a === 'auto') { S.s('auto', !S.g('auto', false)); render(); }
     else if (a === 'luxe') later(() => { const q = document.querySelector('dialog.lx'); if (q && !q.open) q.showModal(); });
     else if (a === 'batch') later(() => { setMode('batch'); scrollTo({ top: 0, behavior: 'smooth' }); $('#ub').focus(); });
-    else if (a === 'sp' || a === 'how' || a === 'about') later(() => toSection(a));
+    else if (a === 'pfban') dlg.querySelector('#sk-pf').click();
     else if (a === 'dev') { if (await copy(DEV)) toast(T('copied')); }
     else if (a.startsWith('cp:')) { if (await copy(CODES[+a.slice(3)])) toast(T('copied')); }
     else if (a.startsWith('h:')) later(() => { const x = S.g(hk(), [])[+a.slice(2)]; if (x) { setMode('single'); $('#u').value = x.url; scrollTo({ top: 0, behavior: 'smooth' }); go(); } });
@@ -230,9 +291,14 @@
   authBtn.onclick = () => show(logged() ? 'main' : 'auth', 'in');
   const _refresh = refresh;
   refresh = () => { _refresh(); authBtn.textContent = logged() || t('login'); };
+  function moveOut() { // FAQ, Tentang, Sponsor, Riwayat, Cara Gunakan pindah ke menu pengaturan
+    ['how', 'hist', 'faq', 'about', 'sp'].forEach((k) => { const h = document.querySelector(`h2[data-i="${k}"]`), sec = h && h.closest('section'); if (sec) sec.classList.add('sk-hide'); });
+    const f = $('#feats'); if (f) f.classList.add('sk-hide');
+  }
   const _applyLang = applyLang;
-  applyLang = () => { _applyLang(); if (dlg.open) render(); const w = $('.sk-wait'); if (w) w.textContent = T('wait'); };
+  applyLang = () => { _applyLang(); if (dlg.open) render(); moveOut(); };
   applyLang();
+  const spl = $('#sk-splash p'); if (spl) spl.textContent = T('wait');
 
   /* ---- auto download: begitu hasil link muncul, tombol Tanpa Watermark (atau Simpan semua foto) ditekan otomatis ---- */
   const res = $('#res');
@@ -243,6 +309,7 @@
     const b = c.querySelector('button[data-k="nowm"],button[data-k="imgs"]'); if (b) b.click();
   }).observe(res, { childList: true });
 
-  /* ---- splash selesai: bersihkan elemennya ---- */
-  setTimeout(() => { document.querySelectorAll('#sk-splash,.sk-wait').forEach((n) => n.remove()); }, 5800);
+  /* ---- habis splash 5 detik: kalau belum login, langsung tampil Masuk / Daftar ---- */
+  setTimeout(() => { if (!logged() && !dlg.open) { gate = true; show('auth', Object.keys(S.g('users', {})).length ? 'in' : 'up'); } }, 5000);
+  setTimeout(() => { document.querySelectorAll('#sk-splash').forEach((n) => n.remove()); }, 5800);
 })();

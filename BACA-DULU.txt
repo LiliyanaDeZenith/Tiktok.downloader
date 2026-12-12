@@ -1,11 +1,11 @@
-SaveTok: Pengaturan baru + splash 5 detik
+SaveTok: pengaturan baru, splash, layar Masuk/Daftar
 
-Extract ZIP ini dulu (GitHub tidak membuka ZIP), lalu upload file-nya ke repo:
+Extract ZIP ini dulu (GitHub tidak membuka ZIP), lalu upload ke repo:
 - index.html     -> WAJIB, timpa yang lama
-- pengaturan.js  -> WAJIB, file baru (satu folder dengan script.js)
+- pengaturan.js  -> WAJIB, timpa yang lama (satu folder dengan script.js)
 - style.css      -> sama persis dengan yang di repo, boleh dilewati
 
 script.js TIDAK ikut karena tidak berubah. Tetap pakai script.js yang sudah ada di repo.
 
-Ganti banner web ke-2: buka pengaturan.js, cari BANNER2 (baris 11),
+Ganti banner web: buka pengaturan.js, cari BANNER2 (baris 12),
 isi src dengan link gambar atau mp4, dan href dengan link tujuan.
