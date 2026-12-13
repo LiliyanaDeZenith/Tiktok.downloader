@@ -1,4 +1,4 @@
-SaveTok: update pengaturan (banner, tema Cloude, sponsor Cloude, animasi, pemutar Artefak, iklan Premium)
+SaveTok: update pengaturan (Artefak, Luxe cari kata kunci/lagu, 5 iklan Premium, splash)
 
 Extract ZIP ini dulu (GitHub tidak membuka ZIP), lalu upload ke repo:
 - index.html     -> WAJIB, timpa yang lama
@@ -9,4 +9,4 @@ script.js TIDAK ikut karena tidak berubah. Tetap pakai script.js yang sudah ada 
 
 Yang bisa diganti di pengaturan.js:
 - BANNER2 (baris 13): src = link gambar/mp4 banner, href = link tujuan (kosongkan kalau tidak perlu)
-- AD_LINK (baris 427): link TikTok untuk iklan Premium
+- AD_LINKS (baris 559): daftar link TikTok iklan Premium (iklan ke-1 pakai link ke-1, dst)

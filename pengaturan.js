@@ -37,7 +37,13 @@
     ['theme', 'Tema', 'Theme'], ['th_def', 'Default', 'Default'], ['th_def_s', 'Merah khas SaveTok', 'SaveTok’s signature red'],
     ['th_cl', 'Cloude', 'Cloude'], ['th_cl_s', 'Hangat dan bersih, ala Cloude AI', 'Warm and clean, Cloude AI style'], ['sp_s', 'Download Cloude di Play Store', 'Get Cloude on Google Play'],
     ['verr', 'Gagal dimuat. Ketuk untuk coba lagi.', 'Couldn’t load. Tap to retry.'], ['skip', 'Lewati', 'Skip'],
-    ['adtag', 'Iklan · ketuk untuk buka video', 'Ad · tap to open the video'], ['adopen', 'Buka video iklan', 'Open the ad video'], ['snd', 'Suara', 'Sound']
+    ['adtag', 'Iklan · ketuk untuk buka video', 'Ad · tap to open the video'], ['adopen', 'Buka video iklan', 'Open the ad video'], ['snd', 'Suara', 'Sound'],
+    ['luxe_t', 'Luxe', 'Luxe'], ['lk', 'Preset dari link', 'Presets from a link'], ['lk_s', 'Link video atau @username', 'Video link or @username'],
+    ['kw', 'Cari kata kunci', 'Search by keyword'], ['kw_s', 'Hasil bisa diunduh MP4 atau MP3', 'Results as MP4 or MP3'],
+    ['sg', 'Cari lagu', 'Search songs'], ['sg_s', 'Cari judul lagu, unduh MP3-nya', 'Search a title, get the MP3'],
+    ['ph_kw', 'Ketik kata kunci…', 'Type a keyword…'], ['ph_sg', 'Ketik judul lagu…', 'Type a song title…'], ['go_s', 'Cari', 'Search'],
+    ['more', 'Muat lagi', 'Load more'], ['kerr', 'Gagal ambil data', 'Couldn’t fetch data'], ['retry', 'Coba lagi', 'Try again'],
+    ['none', 'Tidak ada hasil.', 'No results.'], ['dl', 'Download', 'Download']
   ].forEach(([k, id, en]) => { D.id['sk_' + k] = id; D.en['sk_' + k] = en; });
   const T = (k) => t('sk_' + k);
 
@@ -59,6 +65,8 @@
     theme: '<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.5-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.4-10-8.4z"/>',
     cl: '<path d="M2.5 12h19M3.8 7.3l16.4 9.4M7.3 3.8l9.4 16.4M12 2.5v19M16.7 3.8L7.3 20.2M20.2 7.3L3.8 16.7"/>', ext: '<path d="M7 17L17 7M8 7h9v9"/>',
     vol: '<path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>', mute: '<path d="M11 5L6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6"/>',
+    dl: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', up: '<path d="M18 15l-6-6-6 6"/>', dn: '<path d="M6 9l6 6 6-6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>', music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
     go: '<path d="M9 18l6-6-6-6"/>', back: '<path d="M15 18l-6-6 6-6"/>', x: '<path d="M18 6L6 18M6 6l12 12"/>', chk: '<path d="M20 6L9 17l-5-5"/>'
   };
   const svg = (n, c = '') => `<svg class="sk-i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
@@ -148,7 +156,7 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 #dxb{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}#dxb:hover,#dxb:active{transform:rotate(90deg)}
 #res .card{animation:sk-rise .5s cubic-bezier(.2,.8,.2,1) both}
 .hero>*{animation:sk-rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:4.7s}
-@media (prefers-reduced-motion:reduce){.sk-st,.sk-st *,.sk-vw *,.sk-adskip,.logo span,.hero>*,#res .card,#dxb,.btn,.sk-ban img{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.sk-st,.sk-st *,.sk-st *::before,.sk-st *::after,.sk-vw *,.sk-vw *::after,.sk-adskip,.logo span,.hero>*,#res .card,#dxb,.btn,.sk-ban img{animation:none!important;transition:none!important}}
 html[data-skin=cloude]{--bg:#faf9f5;--card:#fff;--tx:#1f1e1d;--mut:#6f6e68;--bd:#e6e3d8;--ac:#c6613f;color-scheme:light}
 html[data-skin=cloude][data-theme=dark]{--bg:#262624;--card:#30302e;--tx:#faf9f5;--mut:#a9a69c;--bd:#42413d;--ac:#d97757;color-scheme:dark}
 @media (prefers-color-scheme:dark){html[data-skin=cloude]:not([data-theme=light]){--bg:#262624;--card:#30302e;--tx:#faf9f5;--mut:#a9a69c;--bd:#42413d;--ac:#d97757;color-scheme:dark}}
@@ -182,7 +190,23 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
 .sk-adtap{position:absolute;inset:0;z-index:1;cursor:pointer}
 .sk-adskip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:3;padding:9px 16px;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font:inherit;font-weight:600;cursor:pointer;animation:sk-rise .35s both}
 .sk-adskip[hidden]{display:none}
-.sk-adtag{position:absolute;left:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:2;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;pointer-events:none}`;
+.sk-adtag{position:absolute;left:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:2;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;pointer-events:none}
+.sk-vct{position:absolute;top:calc(24px + env(safe-area-inset-top,0px));left:50%;z-index:3;transform:translateX(-50%);font-size:13px;opacity:.9;text-shadow:0 1px 3px #000;pointer-events:none}
+.sk-va{position:absolute;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;flex-direction:column;gap:12px}
+.sk-vd,.sk-vn{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:rgba(0,0,0,.45);cursor:pointer;transition:transform .15s,opacity .2s}
+.sk-vd .sk-i,.sk-vn .sk-i{color:#fff}.sk-vd:active,.sk-vn:active{transform:scale(.9)}.sk-vd.busy{opacity:.5;pointer-events:none}
+.sk-vn{position:absolute;right:12px;z-index:3}.sk-vn.up{top:calc(50% - 56px)}.sk-vn.dn{top:calc(50% + 10px)}.sk-vn[hidden]{display:none}
+.sk-f{display:flex;align-items:center;gap:6px;margin:14px 0 4px}.sk-f input{flex:1;min-width:0}
+.sk-sbtn{display:grid;place-items:center;flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--ac);cursor:pointer}.sk-sbtn .sk-i{color:#fff}
+.sk-sr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.sk-sr img{flex:none;width:46px;height:60px;object-fit:cover;border-radius:8px;background:var(--bd)}
+.sk-sr .sk-t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+.sk-act{display:flex;flex-direction:column;gap:6px;flex:none}
+.sk-pill{padding:6px 14px;border:1px solid var(--bd);border-radius:99px;background:none;color:var(--tx);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform .12s,opacity .2s}
+.sk-pill:active{transform:scale(.95)}.sk-pill.busy{opacity:.45;pointer-events:none}
+.sk-ld{display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--mut)}
+.sk-ld:before{content:"";width:18px;height:18px;border:2px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:sk-spin .8s linear infinite}
+dialog.lx .lx-tabs{display:none}`;
   document.head.append(sty);
 
   const dlg = document.createElement('dialog');
@@ -281,6 +305,9 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
         + t('f').map((x) => { const p = x.split('|'); return `<div class="sk-fr"><b>${esc(p[0])}</b>${p[1] ? `<small>${esc(p[1])}</small>` : ''}</div>`; }).join('')
         + `<p class="mut" style="margin:18px 0 0">${esc(t('foot'))}</p>`;
     },
+    luxe() { return row('luxe_open', 'luxe', T('lk'), T('lk_s')) + row('kw', 'search', T('kw'), T('kw_s')) + row('sg', 'music', T('sg'), T('sg_s')); },
+    kw() { return searchForm('kw', T('ph_kw')); },
+    sg() { return searchForm('sg', T('ph_sg')); },
     sp() {
       return `<a class="sk-row" href="${PLAY}" target="_blank" rel="noopener"><span class="sk-sic sk-cl">${svg('cl')}</span><span class="sk-t"><b>Cloude AI</b><small>${esc(T('sp_s'))}</small></span>${svg('ext')}</a>`;
     },
@@ -298,7 +325,7 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
         + `<p class="sk-err" role="alert"></p><button type="submit" class="sk-btn">${esc(up ? T('reg') : T('login'))}</button>`;
     }
   };
-  const TITLE = { main: 'title', lang: 'lang', api: 'api', hist: 'hist', art: 'art', faq: 'faq', trb: 'trb', theme: 'theme', how: 'how', sp: 'sp', prof: 'profile', about: 'about_t' };
+  const TITLE = { main: 'title', lang: 'lang', api: 'api', hist: 'hist', art: 'art', faq: 'faq', trb: 'trb', theme: 'theme', luxe: 'luxe_t', kw: 'kw', sg: 'sg', how: 'how', sp: 'sp', prof: 'profile', about: 'about_t' };
 
   function render(anim) {
     const title = page === 'auth' ? T(am === 'up' ? 'reg' : 'login') : T(TITLE[page]);
@@ -306,6 +333,7 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
     dlg.innerHTML = `<div class="sk-top"><button type="button" class="sk-ib" data-a="back" aria-label="${esc(T('back'))}"${page === 'main' || (gate && page === 'auth') ? ' style="visibility:hidden"' : ''}>${svg('back')}</button>`
       + `<b class="sk-h">${esc(title)}</b><button type="button" class="sk-ib" data-a="close" aria-label="${esc(T('close'))}">${svg('x')}</button></div>`
       + `<div class="sk-body">${page === 'auth' ? `<form novalidate>${PAGES.auth()}</form>` : PAGES[page]()}</div>`;
+    if (page === 'kw' || page === 'sg') paintSearch(page);
     if (anim) [...dlg.querySelector('.sk-body').children].forEach((e, i) => e.style.setProperty('--i', Math.min(i, 16)));
   }
   const show = (p, m) => { page = p; if (m) am = m; render(true); if (!dlg.open) { dlg.showModal(); if (gate) document.activeElement.blur(); } }; // layar awal: tanpa lingkaran fokus di tombol ✕
@@ -341,19 +369,26 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
     if (e.target.id !== 'sk-pf' || !e.target.files[0]) return;
     try { S.s('pf:' + logged(), await pickBanner(e.target.files[0])); render(); } catch (_) { toast(T('bnerr')); }
   });
-  dlg.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
+  dlg.addEventListener('submit', (e) => {
+    e.preventDefault(); const k = e.target.dataset.f;
+    if (k) { const q = e.target.querySelector('input').value.trim(); if (q) { SR[k].q = q; runSearch(k, false); } return; }
+    submit();
+  });
   dlg.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a;
     if (a === 'close') dlg.close();
-    else if (a === 'back') show('main');
-    else if (['lang', 'api', 'hist', 'art', 'faq', 'trb', 'how', 'sp', 'about', 'theme'].includes(a)) show(a);
+    else if (a === 'back') show(page === 'kw' || page === 'sg' ? 'luxe' : 'main'); // dari pencarian Luxe kembali ke menu Luxe
+    else if (['lang', 'api', 'hist', 'art', 'faq', 'trb', 'how', 'sp', 'about', 'theme', 'luxe', 'kw', 'sg'].includes(a)) show(a);
     else if (a === 'prof') { if (logged()) show('prof'); }
     else if (a.startsWith('L:')) { const s = $('#lang'); s.value = a.slice(2); s.dispatchEvent(new Event('change')); show('main'); }
     else if (a === 'dark') { $('#theme').click(); setSw(b, isDark()); syncMeta(); }
     else if (a === 'auto') { const v = !S.g('auto', false); S.s('auto', v); setSw(b, v); }
     else if (a.startsWith('K:')) { setSkin(a.slice(2)); render(); }
-    else if (a === 'luxe') later(() => { const q = document.querySelector('dialog.lx'); if (q && !q.open) q.showModal(); });
+    else if (a === 'luxe_open') later(() => { const q = document.querySelector('dialog.lx'); if (q && !q.open) q.showModal(); });
+    else if (a.startsWith('dd:')) { const [, k, i, f] = a.split(':'); searchDl(b, k, +i, f); }
+    else if (a.startsWith('more:')) runSearch(a.slice(5), true);
+    else if (a.startsWith('retry:')) runSearch(a.slice(6), SR[a.slice(6)].list.length > 0);
     else if (a === 'batch') later(() => { setMode('batch'); scrollTo({ top: 0, behavior: 'smooth' }); $('#ub').focus(); });
     else if (a === 'pfban') dlg.querySelector('#sk-pf').click();
     else if (a === 'dev') { if (await copy(DEV)) toast(T('copied')); }
@@ -366,6 +401,78 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
     else if (a === 'out') { S.s('cur', null); refresh(); toast(T('bye')); show('main'); }
   });
 
+  /* ---- Luxe: cari kata kunci (hasil MP4/MP3) dan cari lagu (hasil MP3) lewat API tikwm ---- */
+  let tkLast = 0;
+  async function tk(path, params) { // POST, lalu GET, lalu lewat proxy: pakai yang pertama berhasil; batas gratis 1 permintaan/detik
+    const qs = new URLSearchParams(params).toString(), base = 'https://www.tikwm.com/api/' + path;
+    let why = 'network';
+    for (let n = 0; n < 3; n++) {
+      const w = 1200 - (Date.now() - tkLast); if (w > 0) await new Promise((r) => setTimeout(r, w));
+      tkLast = Date.now();
+      let limited = false;
+      const tries = [
+        () => fetch(base, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: qs }),
+        () => fetch(base + '?' + qs),
+        ...PX.slice(1).map((p) => () => fetch(p + encodeURIComponent(base + '?' + qs)))
+      ];
+      for (const attempt of tries) {
+        let j; try { j = await (await attempt()).json(); } catch (_) { continue; }
+        if (j && j.code === 0 && j.data) return j.data;
+        why = (j && j.msg) || 'api';
+        if (/limit/i.test(why)) { limited = true; break; }
+      }
+      if (!limited) break;
+    }
+    throw new Error(why);
+  }
+  const SR = { kw: { q: '', list: [], cur: 0, more: false, busy: false, err: '' }, sg: { q: '', list: [], cur: 0, more: false, busy: false, err: '' } };
+  const dur = (n) => { n = +n || 0; return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
+  const searchForm = (k, ph) => `<form class="sk-f" data-f="${k}" novalidate><input value="${esc(SR[k].q)}" placeholder="${esc(ph)}" enterkeyhint="search" autocomplete="off" autocapitalize="off"><button type="submit" class="sk-sbtn" aria-label="${esc(T('go_s'))}">${svg('search')}</button></form><div id="sk-sr"></div>`;
+  function paintSearch(k) {
+    const box = dlg.querySelector('#sk-sr'); if (!box || page !== k) return;
+    const R = SR[k], img = (u) => `<img src="${esc(ab(u || ''))}" alt="" onerror="this.style.visibility='hidden'">`;
+    let h = R.list.map((x, i) => k === 'kw'
+      ? `<div class="sk-sr">${img(x.cover || x.origin_cover)}<span class="sk-t"><b>${esc(x.title || '')}</b><small>@${esc((x.author || {}).unique_id || '')} · ${dur(x.duration)}</small></span><span class="sk-act"><button type="button" class="sk-pill" data-a="dd:kw:${i}:4">MP4</button><button type="button" class="sk-pill" data-a="dd:kw:${i}:3">MP3</button></span></div>`
+      : `<div class="sk-sr">${img(x.cover)}<span class="sk-t"><b>${esc(x.title)}</b><small>${esc(x.author)} · ${dur(x.dur)}</small></span><span class="sk-act"><button type="button" class="sk-pill" data-a="dd:sg:${i}:3">MP3</button></span></div>`).join('');
+    if (R.busy) h += `<div class="sk-ld">${esc(t('wait'))}</div>`;
+    else if (R.err === 'none') h += empty(T('none'));
+    else if (R.err) h += `<p class="sk-err" style="margin-top:16px">${esc(T('kerr'))}: ${esc(R.err)}</p><button type="button" class="sk-lnk" data-a="retry:${k}">${esc(T('retry'))}</button>`;
+    else if (R.more) h += `<button type="button" class="sk-lnk" data-a="more:${k}">${esc(T('more'))}</button>`;
+    box.innerHTML = h;
+  }
+  async function runSearch(k, more) {
+    const R = SR[k]; if (R.busy || !R.q) return;
+    R.busy = true; R.err = '';
+    if (!more) { R.list = []; R.cur = 0; R.more = false; }
+    paintSearch(k);
+    try {
+      const d = await tk('feed/search', { keywords: R.q, count: 12, cursor: more ? R.cur : 0, web: 1, hd: 1 });
+      const vids = d.videos || [];
+      if (k === 'kw') R.list = R.list.concat(vids.filter((v) => v.play || v.hdplay));
+      else { // lagu: kumpulkan suara (music_info) dari hasil, yang judulnya paling cocok di atas
+        const toks = R.q.toLowerCase().split(/\s+/).filter(Boolean), seen = new Map(R.list.map((x) => [x.id, x]));
+        vids.forEach((v) => {
+          const m = v.music_info; if (!m || !m.play || !m.id) return;
+          const c = seen.get(m.id) || { id: m.id, title: m.title || '', author: m.author || '', cover: m.cover || v.cover, play: m.play, dur: m.duration, n: 0, s: 0 };
+          c.n++; const hay = (c.title + ' ' + c.author).toLowerCase(); c.s = toks.filter((w) => hay.includes(w)).length; seen.set(m.id, c);
+        });
+        R.list = [...seen.values()].sort((a, b) => b.s - a.s || b.n - a.n);
+      }
+      R.cur = d.cursor != null ? d.cursor : R.cur + 12; R.more = !!d.hasMore;
+      if (!R.list.length) R.err = 'none';
+    } catch (e) { R.err = e.message || 'API'; }
+    R.busy = false; paintSearch(k);
+  }
+  async function searchDl(btn, k, i, f) {
+    const x = SR[k].list[i]; if (!x) return;
+    btn.classList.add('busy');
+    try {
+      if (k === 'sg') await dl(ab(x.play), `savetok_${x.id}_audio.mp3`);
+      else if (f === '4') await dl(ab(x.play || x.hdplay), fn({ id: x.video_id || x.id }, 'nowm', 'mp4'));
+      else await dl(ab((x.music_info || {}).play || x.music), fn({ id: x.video_id || x.id }, 'audio', 'mp3'));
+    } finally { btn.classList.remove('busy'); }
+  }
+
   /* ---- Artefak: pemutar layar penuh ala TikTok (geser atas/bawah, ketuk = jeda/putar) ---- */
   const vw = document.createElement('dialog');
   vw.className = 'sk-vw'; document.body.append(vw);
@@ -377,7 +484,7 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
     const x = S.g(hk(), [])[i]; sec.classList.add('ld'); sec.classList.remove('er');
     return (sec._p = (vq = vq.then(async () => {
       try {
-        const d = await api(x.url);
+        const d = await api(x.url); sec._d = d;
         if (d.images && d.images.length) { const m = new Image(); m.className = 'sk-vv'; m.src = d.images[0]; sec.querySelector('.sk-vp').after(m); sec.classList.remove('ld'); return; }
         const v = document.createElement('video');
         v.className = 'sk-vv'; v.src = ab(d.play); v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = pre ? 'metadata' : 'auto'; v.muted = vmuted;
@@ -389,7 +496,7 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
     })));
   };
   async function vActivate(i) {
-    if (i === vcur) return; vcur = i;
+    if (i === vcur) return; vcur = i; vSync(i);
     vw.querySelectorAll('.sk-vi').forEach((n, j) => { const v = n.querySelector('video'); if (v && j !== i) v.pause(); });
     await vEnsure(i);
     if (vcur !== i) return;
@@ -400,10 +507,12 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
   function openViewer(start) {
     const h = S.g(hk(), []); if (!h[start]) return;
     vw.innerHTML = `<button type="button" class="sk-vx" data-v="x" aria-label="${esc(T('close'))}">${svg('back')}</button>`
-      + `<button type="button" class="sk-vm" data-v="m" aria-label="${esc(T('snd'))}">${svg(vmuted ? 'mute' : 'vol')}</button><div class="sk-vl">`
+      + `<button type="button" class="sk-vm" data-v="m" aria-label="${esc(T('snd'))}">${svg(vmuted ? 'mute' : 'vol')}</button>`
+      + `<span class="sk-vct"></span><div class="sk-va"><button type="button" class="sk-vd" data-v="dl" aria-label="${esc(T('dl'))}">${svg('dl')}</button></div>`
+      + (h.length > 1 ? `<button type="button" class="sk-vn up" data-v="u" aria-label="↑" hidden>${svg('up')}</button><button type="button" class="sk-vn dn" data-v="d" aria-label="↓" hidden>${svg('dn')}</button>` : '') + '<div class="sk-vl">'
       + h.map((x, i) => `<section class="sk-vi" data-i="${i}" data-er="${esc(T('verr'))}"><img class="sk-vp" src="${esc(x.cover)}" alt="" onerror="this.style.visibility='hidden'"><div class="sk-vs"></div>`
         + `<div class="sk-vc"><b>${esc(x.title || '')}</b><small>${esc(new Date(x.ts).toLocaleDateString(L))}</small></div><i class="sk-vb"><u></u></i></section>`).join('') + '</div>';
-    vw.showModal();
+    vw.showModal(); vSync(start);
     const list = vw.querySelector('.sk-vl'), items = [...list.children];
     vcur = -1; if (vobs) vobs.disconnect();
     vobs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > 0.6) vActivate(+e.target.dataset.i); }), { root: list, threshold: [0.6] });
@@ -413,7 +522,10 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
   vw.addEventListener('click', (e) => {
     const b = e.target.closest('[data-v]');
     if (b) {
-      if (b.dataset.v === 'x') vw.close();
+      const kv = b.dataset.v;
+      if (kv === 'x') vw.close();
+      else if (kv === 'u' || kv === 'd') { const l = vw.querySelector('.sk-vl'); l.scrollBy({ top: (kv === 'd' ? 1 : -1) * l.clientHeight, behavior: 'smooth' }); }
+      else if (kv === 'dl') vDownload(b);
       else { vmuted = !vmuted; vw.querySelectorAll('video').forEach((v) => { v.muted = vmuted; }); b.innerHTML = svg(vmuted ? 'mute' : 'vol'); }
       return;
     }
@@ -423,21 +535,45 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
     if (v.paused) { v.play().catch(() => {}); sec.classList.remove('ps'); } else { v.pause(); sec.classList.add('ps'); }
   });
 
-  /* ---- Iklan Premium: video TikTok, ketuk = buka link videonya, "Lewati" muncul di kanan atas setelah video selesai ---- */
-  const AD_LINK = 'https://vt.tiktok.com/ZSGr5chhY/';
-  let adData = null;
-  const adLoad = () => adData || (adData = api(AD_LINK).catch((e) => { adData = null; throw e; }));
+  function vSync(i) {
+    const n = vw.querySelectorAll('.sk-vi').length, c = vw.querySelector('.sk-vct');
+    if (c) c.textContent = n > 1 ? (i + 1) + ' / ' + n : '';
+    const up = vw.querySelector('.sk-vn.up'), dn = vw.querySelector('.sk-vn.dn');
+    if (up) up.hidden = i <= 0;
+    if (dn) dn.hidden = i >= n - 1;
+  }
+  async function vDownload(btn) { // unduh ulang video yang sedang dibuka
+    const sec = vw.querySelector(`.sk-vi[data-i="${vcur}"]`), d = sec && sec._d;
+    if (!d) { toast(t('wait')); return; }
+    btn.classList.add('busy');
+    try { if (d.images && d.images.length) await ACT.imgs(d); else await dl(d.play, fn(d, 'nowm', 'mp4')); } finally { btn.classList.remove('busy'); }
+  }
+  document.addEventListener('keydown', (e) => { // panah atas/bawah juga jalan di desktop, fokus di mana pun
+    if (!vw.open) return;
+    const down = e.key === 'ArrowDown' || e.key === 'PageDown', up = e.key === 'ArrowUp' || e.key === 'PageUp';
+    if (!down && !up) return;
+    e.preventDefault(); const l = vw.querySelector('.sk-vl'); if (l) l.scrollBy({ top: (down ? 1 : -1) * l.clientHeight, behavior: 'smooth' });
+  });
+
+  /* ---- Iklan Premium: 5 video TikTok bergantian (iklan ke-1 s/d ke-5), ketuk = buka link videonya, "Lewati" muncul di kanan atas setelah video selesai ---- */
+  const AD_LINKS = [
+    'https://vt.tiktok.com/ZSGr5chhY/', 'https://vt.tiktok.com/ZSGkBXpBC/', 'https://vt.tiktok.com/ZSGkBu1Mo/',
+    'https://vt.tiktok.com/ZSGkBFuYX/', 'https://vt.tiktok.com/ZSGkhuEwf/'
+  ];
+  const adCache = {};
+  const adLoad = (u) => adCache[u] || (adCache[u] = api(u).catch((e) => { delete adCache[u]; throw e; }));
   function enhanceAd(ad) {
     const fin = ad.querySelector('[data-a="fin"]'); if (!fin || fin.dataset.sk) return;
     fin.dataset.sk = '1';
+    const n = ((S.g('spr', {}) || {}).ad | 0), link = AD_LINKS[n % AD_LINKS.length], next = AD_LINKS[(n + 1) % AD_LINKS.length];
     [...ad.children].forEach((c) => { c.style.display = 'none'; }); // sembunyikan tampilan iklan game lama, alur hitungan & selesai tetap pakai punya web
     ad.classList.add('sk-adfull');
     const box = document.createElement('div'); box.className = 'sk-adv';
-    box.innerHTML = `<div class="sk-adtap" data-sk="open" role="button" tabindex="0" aria-label="${esc(T('adopen'))}"></div>`
+    box.innerHTML = `<div class="sk-adtap" data-sk="open" data-href="${esc(link)}" role="button" tabindex="0" aria-label="${esc(T('adopen'))}"></div>`
       + `<button type="button" class="sk-adskip" data-a="fin" hidden>${esc(T('skip'))} ›</button><small class="sk-adtag">${esc(T('adtag'))}</small><i class="sk-vb"><u></u></i>`;
     ad.append(box);
     const skip = () => { box.querySelector('.sk-adskip').hidden = false; };
-    adLoad().then((d) => {
+    adLoad(link).then((d) => {
       const v = document.createElement('video');
       v.className = 'sk-advid'; v.src = ab(d.play); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
       v.addEventListener('ended', skip);
@@ -445,11 +581,12 @@ dialog.sk-adfull{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
       v.addEventListener('timeupdate', () => { const u = box.querySelector('.sk-vb u'); if (u && v.duration) u.style.width = (v.currentTime / v.duration * 100) + '%'; });
       box.prepend(v);
       v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+      setTimeout(() => adLoad(next).catch(() => {}), 2500); // siapkan data iklan berikutnya
     }, () => setTimeout(skip, 4000));
   }
   new MutationObserver(() => { const f = document.querySelector('dialog[open] [data-a="fin"]'); if (f) enhanceAd(f.closest('dialog')); })
     .observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
-  document.addEventListener('click', (e) => { if (e.target.closest('[data-sk="open"]')) window.open(AD_LINK, '_blank', 'noopener'); });
+  document.addEventListener('click', (e) => { const o = e.target.closest('[data-sk="open"]'); if (o) window.open(o.dataset.href, '_blank', 'noopener'); });
   document.addEventListener('close', (e) => {
     if (e.target.classList && e.target.classList.contains('sk-adfull')) e.target.querySelectorAll('video').forEach((v) => { v.pause(); v.removeAttribute('src'); v.load(); });
   }, true);
