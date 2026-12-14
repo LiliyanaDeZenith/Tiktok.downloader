@@ -6,6 +6,7 @@ Extract ZIP ini dulu (GitHub tidak membuka ZIP), lalu upload ke repo:
 - style.css      -> sama persis dengan yang di repo, boleh dilewati
 
 script.js TIDAK ikut karena tidak berubah. Tetap pakai script.js yang sudah ada di repo.
+Setelah upload, buka situs di tab incognito atau refresh keras supaya file lama di cache tidak terpakai.
 
 Yang bisa diganti di pengaturan.js:
 - BANNER2 (baris 13): src = link gambar/mp4 banner, href = link tujuan (kosongkan kalau tidak perlu)
