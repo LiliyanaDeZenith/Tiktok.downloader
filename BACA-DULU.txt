@@ -1,8 +1,8 @@
-SaveTok: update pengaturan (Artefak, Luxe cari kata kunci/lagu, 5 iklan Premium, splash)
+SaveTok: update pengaturan (Premium 3 tahap, Artefak, Luxe cari kata kunci/lagu, 5 iklan, splash)
 
 Extract ZIP ini dulu (GitHub tidak membuka ZIP), lalu upload ke repo:
-- index.html     -> WAJIB, timpa yang lama
 - pengaturan.js  -> WAJIB, timpa yang lama (satu folder dengan script.js)
+- index.html     -> sama dengan update sebelumnya; upload kalau belum pernah
 - style.css      -> sama persis dengan yang di repo, boleh dilewati
 
 script.js TIDAK ikut karena tidak berubah. Tetap pakai script.js yang sudah ada di repo.

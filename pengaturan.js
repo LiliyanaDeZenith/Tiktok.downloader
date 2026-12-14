@@ -591,6 +591,23 @@ dialog.lx .lx-tabs{display:none}`;
     if (e.target.classList && e.target.classList.contains('sk-adfull')) e.target.querySelectorAll('video').forEach((v) => { v.pause(); v.removeAttribute('src'); v.load(); });
   }, true);
 
+  /* ---- Premium: tahap 3 (download game) dihapus, tahap 4 (tonton iklan) jadi tahap 3 ---- */
+  function fixPremium() {
+    const g = document.querySelector('dialog [data-a="game"]'); if (!g) return;
+    const d = g.closest('dialog');
+    const p = Object.assign({ wa: 0, tt: 0, gm: 0, ad: 0 }, S.g('spr', {}));
+    if (!p.gm) { p.gm = 1; S.s('spr', p); } // syarat game dianggap selesai, supaya Premium tetap bisa terbuka tanpa tahap itu
+    d.querySelectorAll('[data-a="game"]').forEach((b) => { const r = b.closest('.fr'); if (r) r.remove(); else b.remove(); });
+    [...d.querySelectorAll('b')].forEach((b) => {
+      const n = (b.textContent.match(/^\s*(\d)\./) || [])[1];
+      if (n === '3') { const r = b.parentElement; if (r && r !== d && r.children.length === 1) r.remove(); else b.remove(); }
+      else if (n === '4') b.textContent = b.textContent.replace(/^\s*4\./, '3.');
+    });
+    const prn = d.querySelector('#prn');
+    if (prn) prn.textContent = prn.textContent.replace(/\b4(?=\s*(tahap|tugas|langkah|steps?|tasks?))/i, '3');
+  }
+  new MutationObserver(() => { if (document.querySelector('dialog [data-a="game"]')) fixPremium(); }).observe(document.body, { childList: true, subtree: true });
+
   /* ---- sambungkan ke tombol yang sudah ada ---- */
   const gear = $('#dxb');
   if (gear) gear.onclick = () => show('main'); // tombol ⚙ sekarang buka pengaturan baru
