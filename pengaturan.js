@@ -135,14 +135,15 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 .sk-pet{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:140px;height:150px;pointer-events:none}
 .sk-pet-talk{position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:min(220px,70vw);padding:9px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);box-shadow:0 4px 18px #0002;font-size:13px;line-height:1.4;opacity:0;transform:translateY(5px);transition:opacity .18s,transform .18s;pointer-events:none}
 .sk-pet-talk.on{opacity:1;transform:none}
-.sk-pet-btn{position:relative;display:grid;place-items:center;width:140px;height:150px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;animation:sk-pet-motion 2.8s ease-in-out infinite}
+.sk-pet-btn{position:relative;display:grid;place-items:center;width:140px;height:150px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.sk-pet-btn.clicked{animation:sk-pet-click .42s cubic-bezier(.2,.8,.2,1)}
 .sk-pet-btn:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .sk-pet-btn img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .sk-pet-fallback{font-size:38px;color:var(--ac)}
 .sk-pet.no-image .sk-pet-fallback{display:block}
 .sk-pet.dragging .sk-pet-btn{animation:none;cursor:grabbing}
-@keyframes sk-pet-motion{0%,100%{transform:translateY(0) scale(.96)}50%{transform:translateY(-5px) scale(1.06)}}
-@media (prefers-reduced-motion:reduce){.sk-pet-btn{animation:none}.sk-pet-talk{transition:none}}
+@keyframes sk-pet-click{0%{transform:scale(1)}38%{transform:scale(1.16)}68%{transform:scale(.94)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.sk-pet-btn{animation:none!important}.sk-pet-talk{transition:none}}
 @keyframes sk-sheet{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes sk-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sk-kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
@@ -316,6 +317,9 @@ dialog.lx .lx-tabs{display:none}`;
   });
   petBtn.addEventListener('click', () => {
     if (suppressPetClick) { suppressPetClick = false; return; }
+    petBtn.classList.remove('clicked');
+    void petBtn.offsetWidth;
+    petBtn.classList.add('clicked');
     const open = petTalk.classList.toggle('on');
     petBtn.setAttribute('aria-expanded', String(open));
     if (open) {
