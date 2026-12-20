@@ -72,7 +72,7 @@
   const svg = (n, c = '') => `<svg class="sk-i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
   const sty = document.createElement('style');
   sty.textContent = `
-.sk-st{inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:var(--bg);color:var(--tx)}
+.sk-st{position:fixed;top:50%;left:50%;right:auto;bottom:auto;width:min(560px,calc(100% - 32px));height:min(78vh,720px);max-height:calc(100dvh - 36px);margin:0;padding:0;transform:translate(-50%,-50%);border:1px solid var(--bd);border-radius:24px;box-shadow:0 24px 80px #0004;background:var(--bg);color:var(--tx)}
 .sk-st[open]{display:flex;flex-direction:column}
 .sk-top{display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top,0px)) 8px 10px;border-bottom:1px solid var(--bd)}
 .sk-h{flex:1;text-align:center;font-size:17px}
@@ -152,6 +152,8 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 @keyframes sk-spin{to{transform:rotate(360deg)}}
 @keyframes sk-shine{to{background-position:200% 0}}
 .sk-st[open]{animation:sk-sheet .34s cubic-bezier(.2,.8,.2,1)}
+.sk-st.sk-prof-page{height:auto;max-height:min(76vh,680px)}
+.sk-st.sk-prof-page .sk-body{flex:0 1 auto}
 .sk-go .sk-body>*{animation:sk-rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*30ms)}
 .sk-row,.sk-hi{transition:background-color .18s}
 .sk-row:active,.sk-hi:active{background:color-mix(in srgb,var(--tx) 6%,transparent)}
@@ -201,7 +203,7 @@ html[data-skin=ios] .card:not(.box){border-radius:22px}
 html[data-skin=ios] details{border-radius:16px}
 html[data-skin=ios] .feats div{border-radius:18px}
 html[data-skin=ios] dialog:not(.sk-st):not(.lx):not(.sk-vw){border:0;border-radius:24px}
-html[data-skin=ios] .sk-st{border:0;border-radius:26px 26px 0 0}
+html[data-skin=ios] .sk-st{border:1px solid var(--bd);border-radius:26px}
 html[data-skin=ios] .sk-st .sk-top{padding-top:calc(16px + env(safe-area-inset-top,0px))}
 html[data-skin=ios] .sk-st .sk-g{color:#8e8e93}
 html[data-skin=ios] .sk-st .sk-row{min-height:54px}
@@ -454,6 +456,7 @@ dialog.lx .lx-tabs{display:none}`;
   function render(anim) {
     const title = page === 'auth' ? T(am === 'up' ? 'reg' : 'login') : T(TITLE[page]);
     dlg.classList.toggle('sk-go', !!anim);
+    dlg.classList.toggle('sk-prof-page', page === 'prof' || page === 'auth');
     dlg.innerHTML = `<div class="sk-top"><button type="button" class="sk-ib" data-a="back" aria-label="${esc(T('back'))}"${page === 'main' || (gate && page === 'auth') ? ' style="visibility:hidden"' : ''}>${svg('back')}</button>`
       + `<b class="sk-h">${esc(title)}</b><button type="button" class="sk-ib" data-a="close" aria-label="${esc(T('close'))}">${svg('x')}</button></div>`
       + `<div class="sk-body">${page === 'auth' ? `<form novalidate>${PAGES.auth()}</form>` : PAGES[page]()}</div>`;
