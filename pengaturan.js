@@ -133,10 +133,10 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 .sk-ban.img{aspect-ratio:auto}.sk-ban.img img{height:auto}
 .sk-sic.sk-cl{background:#c6613f}.sk-cl .sk-i{width:24px;height:24px;color:#fff}
 .sk-dot{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
-.sk-pet{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:66px;height:70px;pointer-events:none}
+.sk-pet{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:90px;height:96px;pointer-events:none}
 .sk-pet-talk{position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:min(220px,70vw);padding:9px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);box-shadow:0 4px 18px #0002;font-size:13px;line-height:1.4;opacity:0;transform:translateY(5px);transition:opacity .18s,transform .18s;pointer-events:none}
 .sk-pet-talk.on{opacity:1;transform:none}
-.sk-pet-btn{position:relative;display:grid;place-items:center;width:66px;height:70px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;animation:sk-pet-float 2.8s ease-in-out infinite alternate}
+.sk-pet-btn{position:relative;display:grid;place-items:center;width:90px;height:96px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;animation:sk-pet-float 2.8s ease-in-out infinite alternate}
 .sk-pet-btn:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .sk-pet-btn img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .sk-pet-fallback{font-size:38px;color:var(--ac)}
