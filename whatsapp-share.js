@@ -1,9 +1,4 @@
-/* SaveTok – WhatsApp share add-on
- * Menambah: (1) Share langsung ke WhatsApp, (2) Share ke Status WhatsApp setelah download.
- * Tidak mengubah style.css / layout. Tombol memakai class yang sudah ada (.btn .sm).
- * Pasang di index.html SETELAH script.js:
- *   <script src="whatsapp-share.js"></script>
- */
+
 (function () {
   'use strict';
 
@@ -48,7 +43,7 @@
     try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {}
   }
 
-  /* ---------- helpers ---------- */
+
   function txt(a) {
     return ((a.textContent || '') + ' ' + (a.getAttribute('href') || '') + ' ' + (a.getAttribute('download') || '')).toLowerCase();
   }
@@ -71,7 +66,7 @@
     window.open('https://wa.me/?text=' + encodeURIComponent(shareText(url)), '_blank', 'noopener');
   }
 
-  /* ---------- prompt kecil (butuh tap = user gesture untuk Web Share) ---------- */
+
   function hide() {
     var p = document.getElementById('wa-prompt');
     if (p) p.remove();
@@ -103,7 +98,7 @@
     document.body.appendChild(p);
   }
 
-  /* ---------- Status WhatsApp ---------- */
+
   function fetchFile(url, name) {
     return fetch(url, { credentials: 'omit' }).then(function (r) {
       if (!r.ok) throw new Error('http');
@@ -139,7 +134,7 @@
     prompt(t.prep);
     fetchFile(url, name).then(function (file) {
       if (!file || !canFiles(file)) return fallback(url);
-      // Kalau gesture masih aktif, langsung buka share sheet; kalau tidak, minta 1 tap.
+
       if (navigator.userActivation && navigator.userActivation.isActive) {
         hide();
         return doShare(file, url);
@@ -152,7 +147,7 @@
     });
   }
 
-  /* ---------- UI: bar kecil di bawah tombol download (pakai class .btn yang sudah ada) ---------- */
+
   function makeBar(a) {
     var t = T();
     var bar = document.createElement('div');
@@ -197,7 +192,7 @@
     }
   }
 
-  /* ---------- events (delegasi, tahan re-render) ---------- */
+
   res.addEventListener('click', function (e) {
     var b = e.target.closest('[data-wa]');
     if (b) {
@@ -240,11 +235,7 @@
 
   enhance();
 
-  /* Hook manual kalau tombol download di script.js bukan <a>:
-   *   SaveTokWA.share(url)           -> share link ke WhatsApp
-   *   SaveTokWA.status(url, nama)    -> flow Status WhatsApp
-   *   SaveTokWA.afterDownload(url, nama) -> jalankan flow Status hanya jika toggle auto aktif
-   */
+
   window.SaveTokWA = {
     share: openWA,
     status: function (url, name) { statusFlow(url, name || ''); },

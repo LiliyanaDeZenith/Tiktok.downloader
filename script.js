@@ -1,7 +1,7 @@
 'use strict';
-/* SaveTok. Data video dari API publik tikwm.com (tanpa API key). Ganti endpoint di sini kalau perlu. */
+
 const API='https://www.tikwm.com/api/';
-const PX=['','https://corsproxy.io/?url=','https://api.allorigins.win/raw?url=']; // cadangan kalau CORS diblokir
+const PX=['','https://corsproxy.io/?url=','https://api.allorigins.win/raw?url='];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -33,22 +33,22 @@ const LN={id:'Indonesia',en:'English',ja:'日本語',ko:'한국어',zh:'中文',
 let L=S.g('lang','id');if(!D[L])L='id';
 const t=k=>{const v=D[L][k];return v!==undefined?v:D.en[k]!==undefined?D.en[k]:D.id[k]};
 
-/* tema */
+
 const root=document.documentElement,sv=S.g('theme',null);if(sv)root.dataset.theme=sv;
 $('#theme').onclick=()=>{const d=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=d==='dark'?'light':'dark';root.dataset.theme=n;S.s('theme',n)};
 
-/* pesan & toast */
+
 const msg=(m,bad)=>{const e=$('#msg');e.textContent=m||'';e.className=bad?'err':''};
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3500)};
 
-/* link & API */
+
 const RX=/(?:https?:\/\/)?(?:[\w-]+\.)*tiktok\.com\/[^\s"'<>]+/i;
 const getUrl=s=>{const m=String(s||'').match(RX);if(!m)return null;const u=m[0].replace(/[.,;)\]]+$/,'');return/^https?:/i.test(u)?u:'https://'+u};
 const ab=u=>!u?'':/^https?:/i.test(u)?u:u.startsWith('//')?'https:'+u:'https://www.tikwm.com'+(u[0]==='/'?'':'/')+u;
 let last=0;
 async function api(url){
  const q=API+'?hd=1&url='+encodeURIComponent(url);let net=true;
- for(let n=0;n<3;n++){ // tikwm gratis: 1 request/detik
+ for(let n=0;n<3;n++){
   const w=1150-(Date.now()-last);if(w>0)await sleep(w);last=Date.now();
   let limited=false;
   for(const p of PX){
@@ -63,7 +63,7 @@ async function api(url){
  throw new Error(net?'net':'api');
 }
 
-/* download */
+
 const fn=(d,tag,ext)=>`savetok_${d.id||Date.now()}_${tag}.${ext}`;
 async function dl(u,name,btn){
  u=ab(u);if(!u)return;
@@ -85,7 +85,7 @@ const ACT={
  imgs:async(d,b)=>{if(b)b.disabled=true;for(let i=0;i<d.images.length;i++){await dl(d.images[i],fn(d,'foto'+(i+1),'jpg'));await sleep(400)}if(b)b.disabled=false}
 };
 
-/* kartu hasil */
+
 function card(d,c){
  const a=d.author||{},im=d.images,nf=new Intl.NumberFormat(L,{notation:'compact'}),cv=esc(d.cover||''),mu=d.music||(d.music_info||{}).play,
  B=(k,n,x)=>`<button type="button" class="btn${x?' '+x:''}" data-k="${k}"${n==null?'':` data-n="${n}"`}>${esc(t(k))}</button>`,
@@ -99,7 +99,7 @@ function card(d,c){
  return E;
 }
 
-/* riwayat & akun (disimpan di localStorage browser) */
+
 const hk=()=>'h:'+(S.g('cur',null)||'guest');
 function addHist(d){if(!d.id||!d._url)return;const h=S.g(hk(),[]).filter(x=>x.id!==d.id);h.unshift({id:d.id,url:d._url,title:d.title||'',cover:d.cover||'',ts:Date.now()});S.s(hk(),h.slice(0,50));renderHist()}
 function renderHist(){
@@ -118,7 +118,7 @@ async function auth(reg){
 }
 function refresh(){const c=S.g('cur',null);$('#auth').textContent=c?`${c} · ${t('logout')}`:t('login');renderHist()}
 
-/* proses link */
+
 let mode='single',busy=false;
 function setMode(m){mode=m;$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#u').hidden=m!=='single';$('#ub').hidden=m==='single'}
 async function go(){
@@ -145,7 +145,7 @@ async function go(){
  finally{busy=false;$('#go').disabled=false}
 }
 
-/* teks multi bahasa */
+
 function applyLang(){
  root.lang=L;
  $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
@@ -159,7 +159,7 @@ function applyLang(){
  refresh();
 }
 
-/* event */
+
 const ls=$('#lang');Object.keys(LN).forEach(k=>ls.add(new Option(LN[k],k)));ls.value=L;
 ls.onchange=()=>{L=ls.value;S.s('lang',L);applyLang()};
 $$('.tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
@@ -175,12 +175,10 @@ $('#af').onsubmit=e=>{e.preventDefault();auth(false)};
 $('#rg').onclick=()=>auth(true);
 $('#cl').onclick=()=>$('#dlg').close();
 setMode('single');applyLang();
-/* ===== SaveTok: tombol "WhatsApp" -> kirim video/foto ke Status WhatsApp =====
-   TEMPEL DI PALING BAWAH script.js (baris 178, setelah: setMode('single');applyLang();)
-   Tanpa API key: pakai Web Share API bawaan browser HP (gratis & resmi). */
+
 Object.assign(D.id,{wa:'WhatsApp',e_wa:'Simpan filenya, lalu buka WhatsApp → Status dan pilih file itu.',e_wa2:'File siap. Tekan WhatsApp sekali lagi.'});
 Object.assign(D.en,{wa:'WhatsApp',e_wa:'Save the file, then open WhatsApp → Status and pick it.',e_wa2:'File ready. Tap WhatsApp once more.'});
-async function waFiles(d){ // ambil video/foto jadi File supaya bisa di-share
+async function waFiles(d){
  const v=!d.images.length;
  return Promise.all((v?[d.play]:d.images.slice(0,10)).map(async(u,i)=>{
   if(!u)throw 0;const r=await fetch(ab(u));if(!r.ok)throw 0;const x=await r.blob();
@@ -189,7 +187,7 @@ async function waFiles(d){ // ambil video/foto jadi File supaya bisa di-share
 }
 ACT.wa=async(d,b)=>{
  const old=b.textContent,had=!!d._wa,rs=()=>{b.disabled=false;b.textContent=old},
- fb=async()=>{await(d.images.length?ACT.imgs(d):ACT.nowm(d));toast(t('e_wa'))}; // cadangan: unduh file
+ fb=async()=>{await(d.images.length?ACT.imgs(d):ACT.nowm(d));toast(t('e_wa'))};
  b.disabled=true;b.textContent='…';
  try{
   const f=d._wa||(d._wa=await waFiles(d));rs();
@@ -199,13 +197,10 @@ ACT.wa=async(d,b)=>{
   if(n==='NotAllowedError'&&!had)toast(t('e_wa2'));else if(n!=='AbortError')await fb();
  }
 };
-const _card=card; // tambah tombol WhatsApp di baris tombol hasil, kode lama tidak diubah
+const _card=card;
 card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('beforeend','<button type="button" class="btn" data-k="wa">'+esc(t('wa'))+'</button>');return E};
 
-/* ===== SaveTok: menu setting "Deluxe" (ringkas: hubungi developer saja, tanpa rating dan tanpa kirim email) =====
-   Kalau versi lama (yang ada rating-nya) SUDAH ditempel: hapus seluruh blok lama itu (dari komentar "===== SaveTok: menu setting Deluxe" sampai penutup "})();"), lalu tempel yang ini di posisi yang sama.
-   Kalau BELUM pernah ditempel: tempel di PALING BAWAH script.js (baris 178 kalau patch WhatsApp belum dipasang, atau baris 204 kalau sudah).
-   Ganti email di variabel MAIL kalau perlu. */
+
 (()=>{
  const MAIL='@liliyana.chan';
  Object.assign(D.id,{dx_c:'developer account ',dx_copy:'Salin Tiktok Dev Account',dx_cp:'TikTok Dev disalin ✓',dx_x:'Tutup'});
@@ -226,16 +221,13 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
  document.body.append(dlg);$('#theme').after(btn);
 })();
 
-/* ===== SaveTok: token harian + Premium =====
-   TEMPEL DI PALING BAWAH script.js (setelah patch sponsor ikon). Angka aturan ada di baris const paling atas.
-   Jujur soal batasan: token & status premium disimpan di browser (localStorage), jadi ini pembatas ringan, bukan keamanan.
-   Tugas (ikuti WA/TikTok, download game, iklan) tidak bisa dicek website statis: sistemnya berbasis kejujuran + jeda waktu. */
+
 (()=>{
- const CAP=30,DAILY=5,ADN=5,WAIT=8000,SEC=10; // maks token, token per hari, jumlah iklan, jeda minimal tugas (ms), detik per iklan
+ const CAP=30,DAILY=5,ADN=5,WAIT=8000,SEC=10;
  const WA='https://whatsapp.com/channel/0029VbDfnrw0QeacGwXoCG3U',TT='https://www.tiktok.com/@liliyana.chan';
- // game untuk tugas download: [nama, label singkat, halaman resmi]
+
  const GM=[['Genshin Impact','Genshin','https://genshin.hoyoverse.com/'],['Honkai: Star Rail','HSR','https://hsr.hoyoverse.com/en-us/home'],['Zenless Zone Zero','ZZZ','https://zenless.hoyoverse.com/'],['Honkai Impact 3rd','HI3','https://honkaiimpact3.hoyoverse.com/global/en-us/'],['Wuthering Waves','WuWa','https://wutheringwaves.kurogames.com/en/']];
- // iklan sponsor HoYoverse: [game, teks, link]. Ganti dengan materi iklan asli kalau sudah ada.
+
  const ADS=[['Genshin Impact','Open-world action RPG',GM[0][2]],['Honkai: Star Rail','A space fantasy RPG',GM[1][2]],['Zenless Zone Zero','Urban fantasy action RPG',GM[2][2]],['Honkai Impact 3rd','Sci-fi action game',GM[3][2]]];
  Object.assign(D.id,{pr_tk:'Token',pr_on:'Premium Unlimited,',pr_btn:'Premium',pr_d:'Premium = download tanpa batas. Selesaikan 4 tahap. Tanpa premium: 1 token per video, 3 token per batch, +5 token tiap hari (maks. 30).',pr_low:'Token tidak cukup (butuh {c}, punya {n}). Token bertambah +5 tiap hari (maks. 30), atau jadi Premium.',pr_wa:'Ikuti Saluran WhatsApp',pr_tt:'Ikuti TikTok @liliyana.chan',pr_gm:'Download satu game HoYoverse atau Wuthering Waves',pr_ad:'Tonton 5 iklan (Sponsor HoYoverse)',pr_open:'Buka',pr_ok:'Sudah',pr_first:'Tekan Buka dulu.',pr_wait:'Selesaikan tugasnya dulu, lalu tekan Sudah.',pr_lock:'Selesaikan tahap 1 sampai 3 dulu.',pr_watch:'Tonton iklan',pr_ad1:'Iklan',pr_sp:'Sponsor HoYoverse',pr_w:'Tunggu {s} dtk…',pr_fin:'Selesai ✓',pr_vis:'Halaman resmi',pr_win:'Selamat! Premium aktif. 🎉',pr_x:'Tutup'});
  Object.assign(D.en,{pr_tk:'Tokens',pr_on:'Premium active, unlimited',pr_btn:'Premium',pr_d:'Premium = unlimited downloads. Finish 4 steps. Without premium: 1 token per video, 3 per batch, +5 tokens every day (max 30).',pr_low:'Not enough tokens (need {c}, have {n}). You get +5 tokens every day (max 30), or go Premium.',pr_wa:'Follow the WhatsApp Channel',pr_tt:'Follow TikTok @liliyana.chan',pr_gm:'Download one HoYoverse game or Wuthering Waves',pr_ad:'Watch 5 ads (HoYoverse Sponsor)',pr_open:'Open',pr_ok:'Done',pr_first:'Tap Open first.',pr_wait:'Finish the task first, then tap Done.',pr_lock:'Finish steps 1 to 3 first.',pr_watch:'Watch ad',pr_ad1:'Ad',pr_sp:'HoYoverse Sponsor',pr_w:'Wait {s}s…',pr_fin:'Done ✓',pr_vis:'Official page',pr_win:'Congrats! Premium is on. 🎉',pr_x:'Close'});
@@ -295,7 +287,7 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
  ad.onclose=()=>clearInterval(iv);
  bx.onclick=e=>{if(e.target.closest('button'))show('')};
  const _go=go,_al=applyLang;
- go=async()=>{ // potong token hanya kalau link berhasil diproses: 1 token, batch 3 token
+ go=async()=>{
   if(busy)return _go();
   const c=mode==='single'?1:3,s=tok();
   if(!prem()&&s.n<c)return show(t('pr_low').replace('{c}',c).replace('{n}',s.n));
@@ -306,11 +298,7 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
  applyLang=()=>{_al();bar()};
  $('#msg').after(bx);document.body.append(dlg,ad);bar();
 })();
-/* ===== SaveTok: sponsor game RPG berbentuk kartu + ikon resmi (MENGGANTIKAN patch sponsor sebelumnya) =====
-   PASANG: hapus blok sponsor lama (baris 240-256), lalu tempel kode ini di baris 240.
-   Belum pernah memasang yang lama? Tempel di paling bawah script.js.
-   Ikon diambil langsung dari halaman resmi App Store (iTunes API milik Apple), jadi selalu sama dengan ikon aslinya.
-   Tiap ikon dicek dulu (nama app harus cocok). Kalau tidak cocok atau gagal dimuat, kartu menampilkan huruf awal, bukan ikon lain. */
+
 (()=>{
  Object.assign(D.id,{sp:'Sponsor Game RPG'});
  Object.assign(D.en,{sp:'RPG Game Sponsors'});
@@ -318,7 +306,7 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
  Object.assign(D.ko,{sp:'RPG 게임 스폰서'});
  Object.assign(D.zh,{sp:'RPG游戏赞助商'});
  Object.assign(D.ru,{sp:'Спонсоры RPG-игр'});
- // [nama tampil, ID App Store (0 = cari lewat nama), kata kunci nama app, kata kunci publisher (hanya untuk pencarian cadangan)]
+
  const G=[
   ['Zenless Zone Zero',1606356401,'zenless','cognosphere|hoyoverse|mihoyo'],
   ['Honkai Impact 3rd',1336342304,'honkai impact','cognosphere|hoyoverse|mihoyo'],
@@ -332,7 +320,7 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
   ['Where Winds Meet',6472396866,'where winds','netease'],
   ['Blue Archive',1571873795,'blue archive','nexon']
  ];
- $$('[data-i="sp"]').forEach(e=>e.closest('section').remove()); // buang bagian sponsor versi lama kalau masih ada
+ $$('[data-i="sp"]').forEach(e=>e.closest('section').remove());
  document.head.append(el('style',0,'.spn{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.spn div{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.spn b{font-size:13px;line-height:1.25}.spn img,.spn i{width:56px;height:56px;border-radius:13px;object-fit:cover}.spn i{display:grid;place-items:center;background:var(--bg);border:1px solid var(--bd);color:var(--mut);font:700 22px/1 system-ui}'));
  const sec=el('section'),h=el('h2',0,t('sp')),g=el('div','feats spn');
  h.dataset.i='sp';
@@ -345,27 +333,27 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
  const jp=(u,f)=>{const n='__stj'+Math.random().toString(36).slice(2),s=el('script');window[n]=d=>{delete window[n];s.remove();f(d&&d.results||[])};s.onerror=()=>{delete window[n];s.remove();f([])};s.src=u+'&callback='+n;document.head.append(s)};
  const nm=r=>(r.trackName||'').toLowerCase(),pb=r=>((r.sellerName||'')+' '+(r.artistName||'')).toLowerCase(),okn=(i,r)=>!!r.artworkUrl100&&nm(r).includes(G[i][2]);
  const C=S.g('spic',null);
- if(C&&Date.now()-C.t<6048e5&&Object.keys(C.u).length===G.length)Object.keys(C.u).forEach(i=>{U[i]=C.u[i];paint(+i,C.u[i])}); // pakai cache 7 hari
+ if(C&&Date.now()-C.t<6048e5&&Object.keys(C.u).length===G.length)Object.keys(C.u).forEach(i=>{U[i]=C.u[i];paint(+i,C.u[i])});
  else jp('https://itunes.apple.com/lookup?country=us&id='+G.map(x=>x[1]).filter(Boolean).join(','),rs=>G.forEach((x,i)=>{
   const r=rs.find(r=>r.trackId==x[1]&&okn(i,r));
   if(r)save(i,r.artworkUrl100);
   else jp('https://itunes.apple.com/search?country=us&entity=software&limit=10&term='+encodeURIComponent(x[0]),ss=>{const q=ss.find(r=>okn(i,r)&&new RegExp(x[3]).test(pb(r)));if(q)save(i,q.artworkUrl100)});
  }));
 })();
-// UPDATE: tombol "AI Asisten" di menu pengaturan "Deluxe"
-// Tempel di dalam <script> ... </script> baru, tepat di atas </body>
+
+
 
 ;(function () {
   if (window.__skAi) return;
   window.__skAi = true;
 
-  // Alamat AI. Hanya dipakai di dalam kode, tidak ditampilkan di layar.
+
   var AI_URL = 'https://nexus-sealyn-ai-deve-m9l5.bolt.host/';
   var DLG = 'sk-ai-dlg';
   var ITEM = 'sk-ai-item';
   var prevOverflow = '';
 
-  // Gaya hanya untuk elemen baru, tampilan yang sudah ada tidak disentuh.
+
   var st = document.createElement('style');
   st.textContent =
     '.sk-ai-btn{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:8px 0;padding:12px 14px;border:1px solid rgba(128,128,128,.3);border-radius:12px;background:rgba(128,128,128,.1);color:inherit;font:inherit;text-align:left;cursor:pointer}' +
@@ -387,7 +375,7 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
     return (m[0] * 299 + m[1] * 587 + m[2] * 114) / 1000 > 140;
   }
 
-  // Panel AI layar penuh (warna mengikuti tema halaman: gelap/terang)
+
   function openAI() {
     var d = document.getElementById(DLG);
     if (!d) {
@@ -426,7 +414,7 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
     return (s || '').toLowerCase().replace(/[^a-z]/g, '');
   }
 
-  // Cari label "Deluxe" lalu pasang tombol AI tepat di bawahnya
+
   function ensure() {
     var item = document.getElementById(ITEM);
     var prev = item && item.previousElementSibling;
@@ -456,7 +444,7 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
     row.insertAdjacentElement('afterend', w);
   }
 
-  // Menu pengaturan dirender lewat JavaScript, jadi dipantau terus
+
   var timer;
   new MutationObserver(function () {
     clearTimeout(timer);
@@ -464,8 +452,8 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
   }).observe(document.body, { childList: true, subtree: true });
   ensure();
 })();
-// UPDATE: video 16:9 di bawah judul utama "Download Video TikTok Tanpa Watermark"
-// Tempel di paling bawah script.js, setelah baris 478 (penutup "})();" terakhir)
+
+
 
 ;(function () {
   var VIDEO_URL = 'https://videotourl.com/videos/1791884903568-c7254efa-ff1e-47d1-b8bc-fc07d85edf2f.mp4';
@@ -479,7 +467,7 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
     box.style.cssText =
       'width:100%;max-width:640px;aspect-ratio:16/9;margin:14px auto;' +
       'border:1px solid var(--bd);border-radius:18px;overflow:hidden;background:#000';
-  
+
    var v = document.createElement('video');
 v.src = VIDEO_URL + '#t=0.001';
 v.muted = true;
@@ -516,14 +504,11 @@ if (p && p.catch) p.catch(function () {});
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add);
   else add();
 })();
-/* ===== SaveTok: Luxe, pencari preset Alight Motion (menggantikan "AI Asisten / Nexus" di menu Deluxe) =====
-   PASANG: tempel di PALING BAWAH script.js. Kode AI lama tidak perlu dihapus, tombolnya otomatis disembunyikan.
-   Sumber data (API gratis, tanpa key): tikwm.com untuk video, caption, komentar, profil, cari video;
-   iTunes Search untuk cari lagu. tikwm membatasi 1 request/detik, jadi pemindaian dibuat bertahap. */
+
 (()=>{
  if(window.__skLx){console.warn('Luxe ganda: hapus yang lama');return}
  window.__skLx=1;
- const PAGES=3,CPP=50; // halaman komentar yang dipindai, komentar per halaman
+ const PAGES=3,CPP=50;
  const T=(a,b)=>L==='id'?a:b;
  const nf=n=>{n=+n||0;return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':''+n};
  const abs=u=>!u?'':/^https?:/i.test(u)?u:u.startsWith('//')?'https:'+u:'https://www.tikwm.com'+(u[0]==='/'?'':'/')+u;
@@ -531,7 +516,7 @@ if (p && p.catch) p.catch(function () {});
  const letters=s=>(s||'').toLowerCase().replace(/[^a-z]/g,'');
  const ERR=()=>T('Gagal mengambil data. API gratis ada batasnya, tunggu sebentar lalu coba lagi.','Could not fetch data. The free API is rate-limited, wait a moment and try again.');
 
- /* --- ikon SVG --- */
+
  const sv=b=>'<svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" style="flex:none;vertical-align:-.2em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>';
  const IC={
   search:sv('<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>'),
@@ -543,7 +528,7 @@ if (p && p.catch) p.catch(function () {});
   go:sv('<polyline points="9 18 15 12 9 6"/>')
  };
 
- /* --- semua jenis link TikTok: video, foto, link pendek, profil, lagu, tag, @username, ID video --- */
+
  const tkParse=s=>{
   s=String(s||'').trim();
   const m=s.match(/(?:https?:\/\/)?(?:[\w-]+\.)*tiktokv?\.(?:com|us)\/[^\s"'<>]*/i);
@@ -562,7 +547,7 @@ if (p && p.catch) p.catch(function () {});
   return{t:'video',u:id?'https://www.tiktok.com/@'+(un?un[1]:'tiktok')+'/video/'+id[1]:u};
  };
 
- /* --- cari link preset di teks (caption, komentar, bio) --- */
+
  const AMH=/(?:^|\.)(?:alight\.link|alightcreative\.com|alightmotion\.com)$/i;
  const FH=/(?:^|\.)(?:mediafire\.com|drive\.google\.com|docs\.google\.com|mega\.nz|pastebin\.com|t\.me|dropbox\.com|gofile\.io|sfile\.mobi|github\.com|raw\.githubusercontent\.com)$/i;
  const URLRX=/(?:https?:\/\/|www\.)[^\s"'<>]+|\b(?:alight\.link|alightcreative\.com|alightmotion\.com)\/[^\s"'<>]+/gi;
@@ -579,7 +564,7 @@ if (p && p.catch) p.catch(function () {});
   return out;
  };
 
- /* --- API gratis tikwm (antrean 1 request/detik, cadangan proxy CORS bawaan situs) --- */
+
  let lt=0,chain=Promise.resolve();
  const twRaw=async(path,params,post)=>{
   const base='https://www.tikwm.com/api/'+path,qs=new URLSearchParams(params).toString();
@@ -602,7 +587,7 @@ if (p && p.catch) p.catch(function () {});
   throw new Error('api');
  };
  const tw=(a,b,c)=>{const r=chain.then(()=>twRaw(a,b,c));chain=r.catch(()=>{});return r};
- // JSONP untuk iTunes (API gratis cari lagu)
+
  const jp=u=>new Promise((res,rej)=>{
   const n='__lx'+Math.random().toString(36).slice(2),s=document.createElement('script');
   const done=v=>{delete window[n];s.remove();v?res(v):rej(new Error('jp'))};
@@ -619,7 +604,7 @@ if (p && p.catch) p.catch(function () {});
   return{url:'https://www.tiktok.com/@'+uid+'/video/'+vid,title:v.title||'',cover:abs(v.cover||v.origin_cover),uid,pre:scan(v.title,{k:'caption'})};
  };
 
- /* --- tampilan --- */
+
  const css=document.createElement('style');
  css.textContent=
   '.lx-open{display:flex;align-items:center;gap:12px;width:100%;margin:8px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:inherit;font:inherit;text-align:left;cursor:pointer}'
@@ -638,7 +623,7 @@ if (p && p.catch) p.catch(function () {});
   +'.lx-vid{display:flex;gap:10px;margin-top:10px}.lx-vid img{width:56px;height:74px;object-fit:cover;border-radius:8px;flex:none;background:var(--bd)}'
   +'.lx-spin{display:inline-block;width:12px;height:12px;margin-right:6px;border:2px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:lxs .8s linear infinite;vertical-align:-2px}'
   +'@keyframes lxs{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.lx-spin{animation:none}}'
-  +'#sk-ai-item{display:none!important}'; // sembunyikan tombol AI/Nexus lama
+  +'#sk-ai-item{display:none!important}';
  document.head.append(css);
 
  const qd=el('dialog','lx');
@@ -698,7 +683,7 @@ if (p && p.catch) p.catch(function () {});
  const fail=(my,m)=>{if(my===st.run){st.busy=false;st.status='';st.err=m;draw()}};
  const kwOf=s=>s+(/alight|preset|xml/i.test(s)?'':' alight motion preset');
 
- /* --- alur: analisis satu video (caption + komentar + profil) --- */
+
  const runVideo=async u=>{
   const my=reset({status:T('Mengambil data video…','Fetching video…')});draw();
   const seen=new Set(),add=a=>a.forEach(x=>{const k=key(x.u);if(!seen.has(k)){seen.add(k);st.presets.push(x)}});
@@ -724,7 +709,7 @@ if (p && p.catch) p.catch(function () {});
    fin(my,T('Selesai · '+n+' komentar dipindai','Done · '+n+' comments scanned'));
   }catch(e){fail(my,ERR())}
  };
- /* --- alur: profil pengguna + video terbarunya --- */
+
  const runUser=async id=>{
   const my=reset({status:T('Mengambil profil…','Fetching profile…')});draw();
   try{
@@ -736,7 +721,7 @@ if (p && p.catch) p.catch(function () {});
    fin(my,st.list.length?T(st.list.length+' video terbaru','Latest '+st.list.length+' videos'):'');
   }catch(e){fail(my,ERR())}
  };
- /* --- alur: cari video (kata kunci, tag, atau lagu) --- */
+
  const runSearch=async kw=>{
   const my=reset({tab:'video',status:T('Mencari video…','Searching videos…')});draw();
   try{
@@ -746,7 +731,7 @@ if (p && p.catch) p.catch(function () {});
    fin(my,st.list.length?T(st.list.length+' video · '+np+' preset di caption','Found '+st.list.length+' videos · '+np+' presets in captions'):T('Tidak ada video ditemukan','No videos found'));
   }catch(e){fail(my,ERR())}
  };
- /* --- alur: cari lagu (iTunes), ketuk lagu untuk cari video preset-nya --- */
+
  const runSongs=async q=>{
   const my=reset({tab:'song',status:T('Mencari lagu…','Searching songs…')});draw();
   try{
@@ -773,7 +758,7 @@ if (p && p.catch) p.catch(function () {});
  };
  const _al=applyLang;applyLang=()=>{_al();if(qd.open)draw()};
 
- /* --- tombol Luxe di menu Deluxe (menggantikan tombol AI) --- */
+
  const ensure=()=>{
   if(qd.open)return;
   const item=document.getElementById('lx-item');
@@ -797,4 +782,4 @@ if (p && p.catch) p.catch(function () {});
  ensure();
 })();
 
- 
+

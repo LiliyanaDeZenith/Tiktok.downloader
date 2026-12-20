@@ -1,18 +1,17 @@
 'use strict';
-/* SaveTok: Pengaturan berbentuk daftar (bukan kartu), form akun polos, auto download, artefak, kode API.
-   Dipasang lewat <script src="pengaturan.js"></script> di bawah script.js. Splash 5 detik ada di index.html. */
+
 (() => {
   if (window.__skSet || typeof S === 'undefined' || typeof D === 'undefined') return;
   window.__skSet = 1;
 
-  /* ---- bisa diganti ---- */
+
   const DEV = '@liliyana.chan';
   const PLAY = 'https://play.google.com/store/apps/details?id=com.anthropic.claude';
   const ICON = 'https://i.ibb.co/p6xd7p71/6054fa4051a1bf1021c3f9f8c6c0f012.jpg';
   const API_EP = 'https://www.tikwm.com/api/?hd=1&url=';
-  const BANNER2 = { src: 'https://i.ibb.co/vCchmLzM/62596ca64f6f7b27a9dbc17317163c8d.jpg', href: '' }; // banner di pengaturan (gambar atau mp4)
+  const BANNER2 = { src: 'https://i.ibb.co/vCchmLzM/62596ca64f6f7b27a9dbc17317163c8d.jpg', href: '' };
 
-  /* ---- teks (id + en; bahasa lain otomatis pakai English seperti teks lain di web ini) ---- */
+
   [
     ['title', 'Pengaturan', 'Settings'], ['menu', 'Menu', 'Menu'], ['aboutg', 'Tentang', 'About'],
     ['luxe_s', 'Cari preset Alight Motion', 'Find Alight Motion presets'], ['lang', 'Bahasa', 'Language'],
@@ -48,7 +47,7 @@
   ].forEach(([k, id, en]) => { D.id['sk_' + k] = id; D.en['sk_' + k] = en; });
   const T = (k) => t('sk_' + k);
 
-  /* ---- tampilan ---- */
+
   const IC = {
     luxe: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
     lang: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
@@ -133,10 +132,10 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 .sk-ban.img{aspect-ratio:auto}.sk-ban.img img{height:auto}
 .sk-sic.sk-cl{background:#c6613f}.sk-cl .sk-i{width:24px;height:24px;color:#fff}
 .sk-dot{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
-.sk-pet{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:90px;height:96px;pointer-events:none}
+.sk-pet{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:140px;height:150px;pointer-events:none}
 .sk-pet-talk{position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:min(220px,70vw);padding:9px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);box-shadow:0 4px 18px #0002;font-size:13px;line-height:1.4;opacity:0;transform:translateY(5px);transition:opacity .18s,transform .18s;pointer-events:none}
 .sk-pet-talk.on{opacity:1;transform:none}
-.sk-pet-btn{position:relative;display:grid;place-items:center;width:90px;height:96px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;animation:sk-pet-float 2.8s ease-in-out infinite alternate}
+.sk-pet-btn{position:relative;display:grid;place-items:center;width:140px;height:150px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;animation:sk-pet-float 2.8s ease-in-out infinite alternate}
 .sk-pet-btn:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .sk-pet-btn img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .sk-pet-fallback{font-size:38px;color:var(--ac)}
@@ -432,13 +431,13 @@ dialog.lx .lx-tabs{display:none}`;
     if (page === 'kw' || page === 'sg') paintSearch(page);
     if (anim) [...dlg.querySelector('.sk-body').children].forEach((e, i) => e.style.setProperty('--i', Math.min(i, 16)));
   }
-  const show = (p, m) => { page = p; if (m) am = m; render(true); if (!dlg.open) { dlg.showModal(); if (gate) document.activeElement.blur(); } }; // layar awal: tanpa lingkaran fokus di tombol ✕
-  const later = (fn) => { dlg.close(); fn(); }; // tutup pengaturan, lalu jalankan aksi di halaman utama
+  const show = (p, m) => { page = p; if (m) am = m; render(true); if (!dlg.open) { dlg.showModal(); if (gate) document.activeElement.blur(); } };
+  const later = (fn) => { dlg.close(); fn(); };
   const copy = async (s) => {
-    try { await navigator.clipboard.writeText(s); return true; } catch (_) { /* coba cara lama */ }
+    try { await navigator.clipboard.writeText(s); return true; } catch (_) {  }
     const ta = document.createElement('textarea'); ta.value = s; ta.style.cssText = 'position:fixed;opacity:0';
     dlg.append(ta); ta.select();
-    let ok = false; try { ok = document.execCommand('copy'); } catch (_) { /* abaikan */ }
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {  }
     ta.remove(); return ok;
   };
 
@@ -448,7 +447,7 @@ dialog.lx .lx-tabs{display:none}`;
     const u = q('#sk-au').value, p = q('#sk-ap').value, p2 = q('#sk-ap2');
     if (am === 'up' && p2 && p !== p2.value) return err(T('mis'));
     $('#au').value = u; $('#ap').value = p; $('#ae').textContent = '';
-    await auth(am === 'up'); // pakai fungsi akun yang sama dengan web, jadi data akun lama tetap kebaca
+    await auth(am === 'up');
     if (logged()) dlg.close(); else err($('#ae').textContent || t('e_auth'));
   }
 
@@ -493,7 +492,7 @@ dialog.lx .lx-tabs{display:none}`;
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a;
     if (a === 'close') dlg.close();
-    else if (a === 'back') show(page === 'kw' || page === 'sg' ? 'luxe' : 'main'); // dari pencarian Luxe kembali ke menu Luxe
+    else if (a === 'back') show(page === 'kw' || page === 'sg' ? 'luxe' : 'main');
     else if (['lang', 'api', 'hist', 'art', 'faq', 'trb', 'how', 'sp', 'about', 'theme', 'luxe', 'kw', 'sg'].includes(a)) show(a);
     else if (a === 'prof') { if (logged()) show('prof'); }
     else if (a.startsWith('L:')) { const s = $('#lang'); s.value = a.slice(2); s.dispatchEvent(new Event('change')); show('main'); }
@@ -517,9 +516,9 @@ dialog.lx .lx-tabs{display:none}`;
     else if (a === 'out') { S.s('cur', null); refresh(); toast(T('bye')); show('main'); }
   });
 
-  /* ---- Luxe: cari kata kunci (hasil MP4/MP3) dan cari lagu (hasil MP3) lewat API tikwm ---- */
+
   let tkLast = 0;
-  async function tk(path, params) { // POST, lalu GET, lalu lewat proxy: pakai yang pertama berhasil; batas gratis 1 permintaan/detik
+  async function tk(path, params) {
     const qs = new URLSearchParams(params).toString(), base = 'https://www.tikwm.com/api/' + path;
     let why = 'network';
     for (let n = 0; n < 3; n++) {
@@ -565,7 +564,7 @@ dialog.lx .lx-tabs{display:none}`;
       const d = await tk('feed/search', { keywords: R.q, count: 12, cursor: more ? R.cur : 0, web: 1, hd: 1 });
       const vids = d.videos || [];
       if (k === 'kw') R.list = R.list.concat(vids.filter((v) => v.play || v.hdplay));
-      else { // lagu: kumpulkan suara (music_info) dari hasil, yang judulnya paling cocok di atas
+      else {
         const toks = R.q.toLowerCase().split(/\s+/).filter(Boolean), seen = new Map(R.list.map((x) => [x.id, x]));
         vids.forEach((v) => {
           const m = v.music_info; if (!m || !m.play || !m.id) return;
@@ -589,7 +588,7 @@ dialog.lx .lx-tabs{display:none}`;
     } finally { btn.classList.remove('busy'); }
   }
 
-  /* ---- Artefak: pemutar layar penuh ala TikTok (geser atas/bawah, ketuk = jeda/putar) ---- */
+
   const vw = document.createElement('dialog');
   vw.className = 'sk-vw'; document.body.append(vw);
   let vq = Promise.resolve(), vmuted = false, vcur = -1, vobs = null;
@@ -658,20 +657,20 @@ dialog.lx .lx-tabs{display:none}`;
     if (up) up.hidden = i <= 0;
     if (dn) dn.hidden = i >= n - 1;
   }
-  async function vDownload(btn) { // unduh ulang video yang sedang dibuka
+  async function vDownload(btn) {
     const sec = vw.querySelector(`.sk-vi[data-i="${vcur}"]`), d = sec && sec._d;
     if (!d) { toast(t('wait')); return; }
     btn.classList.add('busy');
     try { if (d.images && d.images.length) await ACT.imgs(d); else await dl(d.play, fn(d, 'nowm', 'mp4')); } finally { btn.classList.remove('busy'); }
   }
-  document.addEventListener('keydown', (e) => { // panah atas/bawah juga jalan di desktop, fokus di mana pun
+  document.addEventListener('keydown', (e) => {
     if (!vw.open) return;
     const down = e.key === 'ArrowDown' || e.key === 'PageDown', up = e.key === 'ArrowUp' || e.key === 'PageUp';
     if (!down && !up) return;
     e.preventDefault(); const l = vw.querySelector('.sk-vl'); if (l) l.scrollBy({ top: (down ? 1 : -1) * l.clientHeight, behavior: 'smooth' });
   });
 
-  /* ---- Iklan Premium: 5 video TikTok bergantian (iklan ke-1 s/d ke-5), ketuk = buka link videonya, "Lewati" muncul di kanan atas setelah video selesai ---- */
+
   const AD_LINKS = [
     'https://vt.tiktok.com/ZSGr5chhY/', 'https://vt.tiktok.com/ZSGkBXpBC/', 'https://vt.tiktok.com/ZSGkBu1Mo/',
     'https://vt.tiktok.com/ZSGkBFuYX/', 'https://vt.tiktok.com/ZSGkhuEwf/'
@@ -682,7 +681,7 @@ dialog.lx .lx-tabs{display:none}`;
     const fin = ad.querySelector('[data-a="fin"]'); if (!fin || fin.dataset.sk) return;
     fin.dataset.sk = '1';
     const n = ((S.g('spr', {}) || {}).ad | 0), link = AD_LINKS[n % AD_LINKS.length], next = AD_LINKS[(n + 1) % AD_LINKS.length];
-    [...ad.children].forEach((c) => { c.style.display = 'none'; }); // sembunyikan tampilan iklan game lama, alur hitungan & selesai tetap pakai punya web
+    [...ad.children].forEach((c) => { c.style.display = 'none'; });
     ad.classList.add('sk-adfull');
     const box = document.createElement('div'); box.className = 'sk-adv';
     box.innerHTML = `<div class="sk-adtap" data-sk="open" data-href="${esc(link)}" role="button" tabindex="0" aria-label="${esc(T('adopen'))}"></div>`
@@ -697,7 +696,7 @@ dialog.lx .lx-tabs{display:none}`;
       v.addEventListener('timeupdate', () => { const u = box.querySelector('.sk-vb u'); if (u && v.duration) u.style.width = (v.currentTime / v.duration * 100) + '%'; });
       box.prepend(v);
       v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
-      setTimeout(() => adLoad(next).catch(() => {}), 2500); // siapkan data iklan berikutnya
+      setTimeout(() => adLoad(next).catch(() => {}), 2500);
     }, () => setTimeout(skip, 4000));
   }
   new MutationObserver(() => { const f = document.querySelector('dialog[open] [data-a="fin"]'); if (f) enhanceAd(f.closest('dialog')); })
@@ -707,19 +706,19 @@ dialog.lx .lx-tabs{display:none}`;
     if (e.target.classList && e.target.classList.contains('sk-adfull')) e.target.querySelectorAll('video').forEach((v) => { v.pause(); v.removeAttribute('src'); v.load(); });
   }, true);
 
-  /* ---- Premium: tahap 3 (download game) dihapus, tahap 4 (tonton iklan) jadi tahap 3 dan namanya diganti ---- */
+
   function fixPremium() {
-    const prn = document.getElementById('prn'); // paragraf deskripsi dialog Premium, dibuat ulang tiap dialog digambar
+    const prn = document.getElementById('prn');
     if (!prn || prn.dataset.sk) return;
     prn.dataset.sk = '1';
     const host = prn.parentElement; if (!host) return;
     const p = Object.assign({ wa: 0, tt: 0, gm: 0, ad: 0 }, S.g('spr', {}));
-    if (!p.gm) { p.gm = 1; S.s('spr', p); } // syarat game dianggap selesai, supaya Premium tetap bisa terbuka tanpa tahap itu
+    if (!p.gm) { p.gm = 1; S.s('spr', p); }
     const kids = [...host.children], at = (n) => kids.findIndex((k) => new RegExp('^\\s*' + n + '\\.\\s').test(k.textContent));
     const i3 = at(3), i4 = at(4);
-    if (i3 > -1) kids.slice(i3, i4 > i3 ? i4 : i3 + 1).forEach((k) => k.remove()); // judul tahap 3 + tombol game (kalau ada)
+    if (i3 > -1) kids.slice(i3, i4 > i3 ? i4 : i3 + 1).forEach((k) => k.remove());
     host.querySelectorAll('[data-a="game"]').forEach((b) => { const r = b.closest('.fr'); if (r) r.remove(); else b.remove(); });
-    if (i4 > -1) { // tahap 4 -> tahap 3, "Sponsor HoYoverse" -> "Sponsor Cloude"
+    if (i4 > -1) {
       const w = document.createTreeWalker(kids[i4], NodeFilter.SHOW_TEXT); let nd, first = true;
       while ((nd = w.nextNode())) {
         if (first && /^\s*4\./.test(nd.nodeValue)) { nd.nodeValue = nd.nodeValue.replace(/^\s*4\./, '3.'); first = false; }
@@ -730,24 +729,23 @@ dialog.lx .lx-tabs{display:none}`;
   }
   new MutationObserver(() => { if (document.getElementById('prn')) fixPremium(); }).observe(document.body, { childList: true, subtree: true });
 
-  /* ---- sambungkan ke tombol yang sudah ada ---- */
+
   const gear = $('#dxb');
-  if (gear) gear.onclick = () => show('main'); // tombol ⚙ sekarang buka pengaturan baru
+  if (gear) gear.onclick = () => show('main');
   const authBtn = $('#auth');
   authBtn.onclick = () => show(logged() ? 'main' : 'auth', 'in');
   const _refresh = refresh;
   refresh = () => { _refresh(); authBtn.textContent = logged() || t('login'); };
-  function moveOut() { // FAQ, Tentang, Sponsor, Riwayat, Cara Gunakan pindah ke menu pengaturan
+  function moveOut() {
     ['how', 'hist', 'faq', 'about', 'sp'].forEach((k) => { const h = document.querySelector(`h2[data-i="${k}"]`), sec = h && h.closest('section'); if (sec) sec.classList.add('sk-hide'); });
     const f = $('#feats'); if (f) f.classList.add('sk-hide');
   }
   const _applyLang = applyLang;
   applyLang = () => { _applyLang(); if (dlg.open) render(); moveOut(); };
   applyLang();
-  const spl = $('#sk-splash .sk-wt'); if (spl) spl.textContent = T('wait');
   setSkin(skin(), true);
 
-  /* ---- auto download: begitu hasil link muncul, tombol Tanpa Watermark (atau Simpan semua foto) ditekan otomatis ---- */
+
   const res = $('#res');
   if (res) new MutationObserver(() => {
     if (!S.g('auto', false)) return;
@@ -756,7 +754,9 @@ dialog.lx .lx-tabs{display:none}`;
     const b = c.querySelector('button[data-k="nowm"],button[data-k="imgs"]'); if (b) b.click();
   }).observe(res, { childList: true });
 
-  /* ---- habis splash 5 detik: kalau belum login, langsung tampil Masuk / Daftar ---- */
-  setTimeout(() => { if (!logged() && !dlg.open) { gate = true; show('auth', Object.keys(S.g('users', {})).length ? 'in' : 'up'); } }, 5000);
-  setTimeout(() => { document.querySelectorAll('#sk-splash').forEach((n) => n.remove()); }, 5800);
+
+  if (!logged() && !dlg.open) {
+    gate = true;
+    show('auth', Object.keys(S.g('users', {})).length ? 'in' : 'up');
+  }
 })();
