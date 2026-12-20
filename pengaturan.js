@@ -72,7 +72,7 @@
   const svg = (n, c = '') => `<svg class="sk-i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
   const sty = document.createElement('style');
   sty.textContent = `
-.sk-st{position:fixed;top:auto;left:50%;right:auto;bottom:0;width:min(760px,100%);max-width:min(760px,100%);height:min(78dvh,760px);max-height:calc(100dvh - 44px);margin:0;padding:0;transform:translateX(-50%);border:0;border-top:1px solid var(--bd);border-radius:24px 24px 0 0;box-shadow:0 -16px 48px #0002;background:var(--bg);color:var(--tx)}
+.sk-st{position:fixed;inset:0;z-index:30;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;transform:none;border:0;border-radius:0;box-shadow:none;background:var(--bg);color:var(--tx)}
 .sk-st[open]{display:flex;flex-direction:column}
 .sk-top{display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top,0px)) 8px 10px;border-bottom:1px solid var(--bd)}
 .sk-h{flex:1;text-align:center;font-size:17px}
@@ -144,7 +144,7 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 .sk-pet.dragging .sk-pet-btn{animation:none;cursor:grabbing}
 @keyframes sk-pet-click{0%{transform:scale(1)}38%{transform:scale(1.16)}68%{transform:scale(.94)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.sk-pet-btn{animation:none!important}.sk-pet-talk{transition:none}}
-@keyframes sk-sheet{from{opacity:0;transform:translate(-50%,28px) scale(.98)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes sk-sheet{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes sk-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sk-kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
 @keyframes sk-grad{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
@@ -152,8 +152,7 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 @keyframes sk-spin{to{transform:rotate(360deg)}}
 @keyframes sk-shine{to{background-position:200% 0}}
 .sk-st[open]{animation:sk-sheet .34s cubic-bezier(.2,.8,.2,1)}
-.sk-st.sk-prof-page{height:auto;max-height:min(76dvh,680px)}
-.sk-st.sk-prof-page .sk-body{flex:0 1 auto}
+.sk-st .sk-body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .sk-go .sk-body>*{animation:sk-rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*30ms)}
 .sk-row,.sk-hi{transition:background-color .18s}
 .sk-row:active,.sk-hi:active{background:color-mix(in srgb,var(--tx) 6%,transparent)}
@@ -203,7 +202,7 @@ html[data-skin=ios] .card:not(.box){border-radius:22px}
 html[data-skin=ios] details{border-radius:16px}
 html[data-skin=ios] .feats div{border-radius:18px}
 html[data-skin=ios] dialog:not(.sk-st):not(.lx):not(.sk-vw){border:0;border-radius:24px}
-html[data-skin=ios] .sk-st{border:0;border-top:1px solid var(--bd);border-radius:26px 26px 0 0}
+html[data-skin=ios] .sk-st{border:0;border-radius:0}
 html[data-skin=ios] .sk-st .sk-top{padding-top:calc(16px + env(safe-area-inset-top,0px))}
 html[data-skin=ios] .sk-st .sk-g{color:#8e8e93}
 html[data-skin=ios] .sk-st .sk-row{min-height:54px}
@@ -456,14 +455,13 @@ dialog.lx .lx-tabs{display:none}`;
   function render(anim) {
     const title = page === 'auth' ? T(am === 'up' ? 'reg' : 'login') : T(TITLE[page]);
     dlg.classList.toggle('sk-go', !!anim);
-    dlg.classList.toggle('sk-prof-page', page === 'prof' || page === 'auth');
     dlg.innerHTML = `<div class="sk-top"><button type="button" class="sk-ib" data-a="back" aria-label="${esc(T('back'))}"${page === 'main' || (gate && page === 'auth') ? ' style="visibility:hidden"' : ''}>${svg('back')}</button>`
       + `<b class="sk-h">${esc(title)}</b><button type="button" class="sk-ib" data-a="close" aria-label="${esc(T('close'))}">${svg('x')}</button></div>`
       + `<div class="sk-body">${page === 'auth' ? `<form novalidate>${PAGES.auth()}</form>` : PAGES[page]()}</div>`;
     if (page === 'kw' || page === 'sg') paintSearch(page);
     if (anim) [...dlg.querySelector('.sk-body').children].forEach((e, i) => e.style.setProperty('--i', Math.min(i, 16)));
   }
-  const show = (p, m) => { page = p; if (m) am = m; render(true); if (!dlg.open) { dlg.showModal(); if (gate) document.activeElement.blur(); } };
+  const show = (p, m) => { page = p; if (m) am = m; render(true); if (!dlg.open) { dlg.show(); if (gate) document.activeElement.blur(); } };
   const later = (fn) => { dlg.close(); fn(); };
   const copy = async (s) => {
     try { await navigator.clipboard.writeText(s); return true; } catch (_) {  }
@@ -785,6 +783,7 @@ dialog.lx .lx-tabs{display:none}`;
   $('#nav-ai').onclick = () => {
     $('#nav-ai').classList.add('active');
     ['nav-download', 'nav-profile', 'nav-settings'].forEach((id) => document.getElementById(id).classList.remove('active'));
+    if (dlg.open) dlg.close();
     window.__skOpenAI();
   };
   $('#nav-settings').onclick = () => {
