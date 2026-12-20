@@ -1,26 +1,27 @@
-# TikTok Downloader
+# SaveTok
 
-Tool sederhana untuk download video dan audio dari TikTok.
+Aplikasi web statis untuk mengunduh video TikTok. Mendukung tautan tunggal dan batch, video/audio/foto, riwayat unduhan, serta antarmuka bahasa Indonesia dan Inggris.
 
-Project ini dibuat untuk kebutuhan pribadi dan belajar. Dengan aplikasi ini, kamu bisa menyalin link TikTok lalu mengunduh konten yang diinginkan dengan proses yang mudah.
+## Menjalankan
 
-## Fitur
-- Download video TikTok
-- Download audio dari video
-- Pilih format dan kualitas
-- Proses yang mudah dipakai
-- Antarmuka sederhana dan cepat
+Tidak perlu build atau memasang paket. Jalankan server web statis dari direktori repo, atau publikasikan lewat GitHub Pages:
 
-## Cara Pakai
+1. Buka **Settings → Pages** di repo.
+2. Pilih branch `main` dan folder `/ (root)` sebagai sumber.
+3. Buka URL GitHub Pages yang ditampilkan.
 
-1. Clone repository
-2. Install dependencies
-3. Jalankan aplikasi
-4. Masukkan link TikTok
-5. Pilih format download
+## Tema dan profil
 
-```bash
-git clone https://github.com/LiliyanaDeZenith/Tiktok.downloader.git
-cd Tiktok.downloader
-npm install
-npm start
+Pilih **Pengaturan → Tema** untuk memakai tema hitam-putih, tema terinspirasi Claude, atau tema terinspirasi iOS. Tema dan mode terang/gelap disimpan di browser.
+
+Masuk atau buat profil lokal, lalu pilih **Ganti foto profil dari galeri** atau **Ganti banner**. Profil dan riwayat unduhan tersimpan di local storage browser dan tidak disinkronkan.
+
+## Privasi dan penggunaan
+
+Tautan TikTok dikirim ke API pihak ketiga TikWM untuk mengambil data unduhan. Situs ini tidak menyimpan media hasil unduhan. Gunakan hanya untuk konten milik sendiri atau yang sudah diizinkan, dan hormati ketentuan TikTok serta hak kreator.
+
+Profil lokal hanya fitur praktis, bukan sistem autentikasi aman. Jangan gunakan kata sandi sensitif atau kata sandi yang dipakai ulang.
+
+## Lisensi
+
+Proyek ini menggunakan lisensi MIT. Lihat [LICENSE](LICENSE).

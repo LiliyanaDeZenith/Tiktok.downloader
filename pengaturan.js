@@ -34,8 +34,9 @@
     ['faq', 'FAQ', 'FAQ'], ['trb', 'Troubleshooting', 'Troubleshooting'], ['nosp', 'Belum ada sponsor.', 'No sponsors yet.'], ['about_t', 'Tentang SaveTok', 'About SaveTok'],
     ['profile', 'Profil', 'Profile'], ['viewp', 'Lihat profil', 'View profile'], ['chban', 'Ganti banner', 'Change banner'], ['dlc', 'Total download', 'Total downloads'],
     ['bnerr', 'Gambarnya nggak bisa dibuka.', 'Couldn’t open that image.'], ['gate', 'Masuk dulu biar riwayat dan artefak kamu kesimpen.', 'Log in so your history and artifacts stay saved.'],
-    ['theme', 'Tema', 'Theme'], ['th_def', 'Default', 'Default'], ['th_def_s', 'Merah khas SaveTok', 'SaveTok’s signature red'],
-    ['th_cl', 'Cloude', 'Cloude'], ['th_cl_s', 'Hangat dan bersih, ala Cloude AI', 'Warm and clean, Cloude AI style'], ['sp_s', 'Download Cloude di Play Store', 'Get Cloude on Google Play'],
+    ['theme', 'Tema', 'Theme'], ['th_def', 'Default', 'Default'], ['th_def_s', 'Hitam dan putih', 'Black and white'],
+    ['th_cl', 'Claude', 'Claude'], ['th_cl_s', 'Hangat dan tenang, terinspirasi Claude', 'Warm and calm, Claude-inspired'], ['th_ios', 'iOS', 'iOS'], ['th_ios_s', 'Tampilan bersih ala iOS', 'A clean iOS-inspired appearance'],
+    ['chava', 'Ganti foto profil dari galeri', 'Change profile photo from gallery'], ['sp_s', 'Download Cloude di Play Store', 'Get Cloude on Google Play'],
     ['verr', 'Gagal dimuat. Ketuk untuk coba lagi.', 'Couldn’t load. Tap to retry.'], ['skip', 'Lewati', 'Skip'],
     ['adtag', 'Iklan · ketuk untuk buka video', 'Ad · tap to open the video'], ['adopen', 'Buka video iklan', 'Open the ad video'], ['snd', 'Suara', 'Sound'],
     ['luxe_t', 'Luxe', 'Luxe'], ['lk', 'Preset dari link', 'Presets from a link'], ['lk_s', 'Link video atau @username', 'Video link or @username'],
@@ -97,7 +98,7 @@
 .sk-st input{width:100%;margin:0;padding:14px 0;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:transparent;color:var(--tx);font:inherit}
 .sk-st input:focus{outline:0;border-bottom-color:var(--ac)}
 .sk-err{min-height:22px;margin:10px 0 0;color:var(--ac);font-size:14px}
-.sk-btn{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.sk-btn{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:var(--ac);color:var(--ac-fg,#fff);font:inherit;font-weight:700;cursor:pointer}
 .sk-hi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--bd);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .sk-hi img{flex:none;width:40px;height:52px;object-fit:cover;border-radius:6px;background:var(--bd)}
 .sk-hi span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -112,7 +113,8 @@
 .sk-bn,.sk-pbn{display:block;background:linear-gradient(135deg,var(--ac),#6c5ce7) center/cover}
 .sk-bn{height:92px;margin-top:10px;border-radius:12px}
 .sk-me{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}
-.sk-av{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--ac);color:#fff;font-weight:700;text-transform:uppercase}
+.sk-av{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--ac);color:var(--ac-fg,#fff);font-weight:700;text-transform:uppercase}
+.sk-av-img{object-fit:cover}
 .sk-pbn{height:140px;margin-top:16px;border-radius:12px}
 .sk-pme{display:flex;align-items:center;gap:12px;margin:-26px 0 8px 12px}
 .sk-pme .sk-av{width:64px;height:64px;font-size:24px;border:3px solid var(--bg)}
@@ -157,14 +159,19 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 #res .card{animation:sk-rise .5s cubic-bezier(.2,.8,.2,1) both}
 .hero>*{animation:sk-rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:4.7s}
 @media (prefers-reduced-motion:reduce){.sk-st,.sk-st *,.sk-st *::before,.sk-st *::after,.sk-vw *,.sk-vw *::after,.sk-adskip,.logo span,.hero>*,#res .card,#dxb,.btn,.sk-ban img{animation:none!important;transition:none!important}}
-html[data-skin=cloude]{--bg:#faf9f5;--card:#fff;--tx:#1f1e1d;--mut:#6f6e68;--bd:#e6e3d8;--ac:#c6613f;color-scheme:light}
-html[data-skin=cloude][data-theme=dark]{--bg:#262624;--card:#30302e;--tx:#faf9f5;--mut:#a9a69c;--bd:#42413d;--ac:#d97757;color-scheme:dark}
-@media (prefers-color-scheme:dark){html[data-skin=cloude]:not([data-theme=light]){--bg:#262624;--card:#30302e;--tx:#faf9f5;--mut:#a9a69c;--bd:#42413d;--ac:#d97757;color-scheme:dark}}
+html[data-skin=cloude]{--bg:#faf9f5;--card:#fff;--tx:#1f1e1d;--mut:#6f6e68;--bd:#e6e3d8;--ac:#c6613f;--ac-fg:#fff;color-scheme:light}
+html[data-skin=cloude][data-theme=dark]{--bg:#262624;--card:#30302e;--tx:#faf9f5;--mut:#a9a69c;--bd:#42413d;--ac:#d97757;--ac-fg:#fff;color-scheme:dark}
+@media (prefers-color-scheme:dark){html[data-skin=cloude]:not([data-theme=light]){--bg:#262624;--card:#30302e;--tx:#faf9f5;--mut:#a9a69c;--bd:#42413d;--ac:#d97757;--ac-fg:#fff;color-scheme:dark}}
 html[data-skin=cloude] h1,html[data-skin=cloude] h2,html[data-skin=cloude] h3,html[data-skin=cloude] .logo,html[data-skin=cloude] .sk-h{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:500;letter-spacing:-.01em}
 html[data-skin=cloude] .logo span{background-image:linear-gradient(90deg,var(--ac),#e8a27f,var(--ac))}
 html[data-skin=cloude] .card,html[data-skin=cloude] .box{box-shadow:0 1px 2px rgba(31,30,29,.05),0 10px 28px rgba(31,30,29,.06)}
 html[data-skin=cloude] input,html[data-skin=cloude] textarea,html[data-skin=cloude] select{border-radius:14px}
 html[data-skin=cloude] .btn{border-radius:12px}
+html[data-skin=ios]{--bg:#f2f2f7;--card:#fff;--tx:#1c1c1e;--mut:#6c6c70;--bd:#d1d1d6;--ac:#007aff;--ac-fg:#fff;color-scheme:light}
+html[data-skin=ios][data-theme=dark]{--bg:#000;--card:#1c1c1e;--tx:#f2f2f7;--mut:#98989d;--bd:#38383a;--ac:#0a84ff;--ac-fg:#fff;color-scheme:dark}
+@media (prefers-color-scheme:dark){html[data-skin=ios]:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--tx:#f2f2f7;--mut:#98989d;--bd:#38383a;--ac:#0a84ff;--ac-fg:#fff;color-scheme:dark}}
+html[data-skin=ios] .card,html[data-skin=ios] .box,html[data-skin=ios] details{box-shadow:0 2px 12px rgba(0,0,0,.06)}
+html[data-skin=ios] .btn,html[data-skin=ios] input,html[data-skin=ios] textarea,html[data-skin=ios] select{border-radius:14px}
 html.sk-fade *{transition:background-color .4s ease,color .4s ease,border-color .4s ease!important}
 .sk-tile:before{content:"";position:absolute;top:8px;right:8px;z-index:1;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
 .sk-tile:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
@@ -219,19 +226,24 @@ dialog.lx .lx-tabs{display:none}`;
   const skin = () => S.g('skin', 'default');
   const syncMeta = () => {
     const m = document.querySelector('meta[name="theme-color"]'); if (!m) return;
-    setTimeout(() => { m.content = skin() === 'cloude' ? (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#faf9f5') : '#0A0A0A'; }, 60);
+    setTimeout(() => { m.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#fff'; }, 60);
   };
   const setSkin = (k, quiet) => {
     const h = document.documentElement;
     if (!quiet) { h.classList.add('sk-fade'); setTimeout(() => h.classList.remove('sk-fade'), 500); }
-    if (k === 'cloude') h.dataset.skin = 'cloude'; else delete h.dataset.skin;
-    S.s('skin', k); syncMeta();
+    const next = ['cloude', 'ios'].includes(k) ? k : 'default';
+    if (next === 'default') delete h.dataset.skin; else h.dataset.skin = next;
+    S.s('skin', next); syncMeta();
   };
   const setSw = (b, on) => { const w = b.querySelector('.sk-sw'); if (w) w.classList.toggle('on', on); b.setAttribute('aria-checked', on); };
   const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
   const row = (a, ic, label, sub, end, attrs) =>
     `<button type="button" class="sk-row" data-a="${a}"${attrs || ''}>${svg(ic)}<span class="sk-t"><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${end === undefined ? svg('go') : end}</button>`;
   const sw = (on) => `<span class="sk-sw${on ? ' on' : ''}"></span>`;
+  const profileAvatar = (u) => {
+    const image = S.g('avatar:' + u, null);
+    return image ? `<img class="sk-av sk-av-img" src="${esc(image)}" alt="">` : `<span class="sk-av">${esc(u[0])}</span>`;
+  };
   const banner = () => {
     if (!BANNER2.src) return '';
     const m = /\.(mp4|webm)(\?|#|$)/i.test(BANNER2.src)
@@ -246,7 +258,7 @@ dialog.lx .lx-tabs{display:none}`;
     main() {
       const A = !!S.g('auto', false), dk = isDark(), u = logged(), bn = u && S.g('pf:' + u, null);
       const acct = u
-        ? `<button type="button" class="sk-prof" data-a="prof"><span class="sk-bn"${bn ? ` style="background-image:url('${bn}')"` : ''}></span><span class="sk-me"><span class="sk-av">${esc(u[0])}</span><span class="sk-t"><b>${esc(u)}</b><small>${esc(T('viewp'))}</small></span>${svg('go')}</span></button>`
+        ? `<button type="button" class="sk-prof" data-a="prof"><span class="sk-bn"${bn ? ` style="background-image:url('${bn}')"` : ''}></span><span class="sk-me">${profileAvatar(u)}<span class="sk-t"><b>${esc(u)}</b><small>${esc(T('viewp'))}</small></span>${svg('go')}</span></button>`
         : row('in', 'user', T('in'));
       return `<div class="sk-g">${esc(T('acc'))}</div>` + acct
         + row('dev', 'user', T('dev'), DEV, `<span class="sk-v">${esc(T('copy'))}</span>`)
@@ -293,8 +305,9 @@ dialog.lx .lx-tabs{display:none}`;
     prof() {
       const u = logged(), bn = S.g('pf:' + u, null), n = S.g(hk(), []).length;
       return `<div class="sk-pbn"${bn ? ` style="background-image:url('${bn}')"` : ''}></div>`
-        + `<div class="sk-pme"><span class="sk-av">${esc(u[0])}</span><span class="sk-t"><b>${esc(u)}</b><small>${esc(T('dlc'))}: ${n}</small></span></div>`
-        + row('pfban', 'art', T('chban'), '', '') + '<input id="sk-pf" type="file" accept="image/*" hidden>'
+        + `<div class="sk-pme">${profileAvatar(u)}<span class="sk-t"><b>${esc(u)}</b><small>${esc(T('dlc'))}: ${n}</small></span></div>`
+        + row('pfavatar', 'user', T('chava'), '', '') + row('pfban', 'art', T('chban'), '', '')
+        + '<input id="sk-avatar" type="file" accept="image/*" hidden><input id="sk-pf" type="file" accept="image/*" hidden>'
         + row('out', 'out', T('out'), '', '');
     },
     how() { return `<ol class="sk-ol">${t('s').map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`; },
@@ -314,7 +327,8 @@ dialog.lx .lx-tabs{display:none}`;
     theme() {
       const cur = skin();
       const r = (k, name, sub, color) => `<button type="button" class="sk-row" data-a="K:${k}"><span class="sk-dot" style="background:${color}"></span><span class="sk-t"><b>${esc(name)}</b><small>${esc(sub)}</small></span>${cur === k ? svg('chk', 'ok') : ''}</button>`;
-      return r('default', T('th_def'), T('th_def_s'), '#fe2c55') + r('cloude', T('th_cl'), T('th_cl_s'), '#c6613f');
+      return r('default', T('th_def'), T('th_def_s'), '#111') + r('cloude', T('th_cl'), T('th_cl_s'), '#c6613f')
+        + r('ios', T('th_ios'), T('th_ios_s'), '#007aff');
     },
     auth() {
       const up = am === 'up';
@@ -356,18 +370,37 @@ dialog.lx .lx-tabs{display:none}`;
     if (logged()) dlg.close(); else err($('#ae').textContent || t('e_auth'));
   }
 
-  const pickBanner = (file) => new Promise((ok, no) => {
+  const pickImage = (file, square = false) => new Promise((ok, no) => {
     const r = new FileReader();
     r.onload = () => {
       const im = new Image();
-      im.onload = () => { const w = Math.min(900, im.width), c = document.createElement('canvas'); c.width = w; c.height = Math.round(im.height * w / im.width); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', 0.82)); };
+      im.onload = () => {
+        const c = document.createElement('canvas');
+        if (square) {
+          const size = Math.min(512, im.width, im.height), sx = (im.width - size) / 2, sy = (im.height - size) / 2;
+          c.width = size; c.height = size;
+          c.getContext('2d').drawImage(im, sx, sy, size, size, 0, 0, size, size);
+        } else {
+          const w = Math.min(900, im.width);
+          c.width = w; c.height = Math.round(im.height * w / im.width);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        }
+        ok(c.toDataURL('image/jpeg', 0.82));
+      };
       im.onerror = no; im.src = r.result;
     };
     r.onerror = no; r.readAsDataURL(file);
   });
   dlg.addEventListener('change', async (e) => {
-    if (e.target.id !== 'sk-pf' || !e.target.files[0]) return;
-    try { S.s('pf:' + logged(), await pickBanner(e.target.files[0])); render(); } catch (_) { toast(T('bnerr')); }
+    if (!['sk-pf', 'sk-avatar'].includes(e.target.id) || !e.target.files[0]) return;
+    const u = logged();
+    try {
+      if (!u) return;
+      const file = e.target.files[0];
+      S.s((e.target.id === 'sk-avatar' ? 'avatar:' : 'pf:') + u, await pickImage(file, e.target.id === 'sk-avatar'));
+      render();
+    } catch (_) { toast(T('bnerr')); }
+    finally { e.target.value = ''; }
   });
   dlg.addEventListener('submit', (e) => {
     e.preventDefault(); const k = e.target.dataset.f;
@@ -390,6 +423,7 @@ dialog.lx .lx-tabs{display:none}`;
     else if (a.startsWith('more:')) runSearch(a.slice(5), true);
     else if (a.startsWith('retry:')) runSearch(a.slice(6), SR[a.slice(6)].list.length > 0);
     else if (a === 'batch') later(() => { setMode('batch'); scrollTo({ top: 0, behavior: 'smooth' }); $('#ub').focus(); });
+    else if (a === 'pfavatar') dlg.querySelector('#sk-avatar').click();
     else if (a === 'pfban') dlg.querySelector('#sk-pf').click();
     else if (a === 'dev') { if (await copy(DEV)) toast(T('copied')); }
     else if (a.startsWith('cp:')) { if (await copy(CODES[+a.slice(3)])) toast(T('copied')); }
@@ -629,7 +663,7 @@ dialog.lx .lx-tabs{display:none}`;
   applyLang = () => { _applyLang(); if (dlg.open) render(); moveOut(); };
   applyLang();
   const spl = $('#sk-splash .sk-wt'); if (spl) spl.textContent = T('wait');
-  if (skin() === 'cloude') setSkin('cloude', true);
+  setSkin(skin(), true);
 
   /* ---- auto download: begitu hasil link muncul, tombol Tanpa Watermark (atau Simpan semua foto) ditekan otomatis ---- */
   const res = $('#res');
