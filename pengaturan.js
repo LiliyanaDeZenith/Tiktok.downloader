@@ -133,6 +133,16 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 .sk-ban.img{aspect-ratio:auto}.sk-ban.img img{height:auto}
 .sk-sic.sk-cl{background:#c6613f}.sk-cl .sk-i{width:24px;height:24px;color:#fff}
 .sk-dot{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+.sk-pet{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+.sk-pet-talk{max-width:min(220px,70vw);margin:0 6px 8px;padding:9px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);box-shadow:0 4px 18px #0002;font-size:13px;line-height:1.4;opacity:0;transform:translateY(5px);transition:opacity .18s,transform .18s}
+.sk-pet-talk.on{opacity:1;transform:none}
+.sk-pet-btn{position:relative;display:grid;place-items:center;width:76px;height:76px;padding:0;overflow:hidden;border:1px solid var(--bd);border-radius:50%;background:var(--card);box-shadow:0 4px 18px #0003;cursor:pointer;pointer-events:auto;animation:sk-pet-float 2.8s ease-in-out infinite alternate}
+.sk-pet-btn:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.sk-pet-btn img{width:100%;height:100%;object-fit:cover}
+.sk-pet-fallback{font-size:38px;color:var(--ac)}
+.sk-pet.no-image .sk-pet-fallback{display:block}
+@keyframes sk-pet-float{to{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.sk-pet-btn{animation:none}.sk-pet-talk{transition:none}}
 @keyframes sk-sheet{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes sk-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sk-kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
@@ -219,6 +229,27 @@ dialog.lx .lx-tabs{display:none}`;
   const dlg = document.createElement('dialog');
   dlg.className = 'sk-st'; dlg.id = 'sk-st';
   document.body.append(dlg);
+  const pet = document.createElement('aside');
+  pet.className = 'sk-pet';
+  pet.innerHTML = '<div id="sk-pet-talk" class="sk-pet-talk" role="status" aria-live="polite"></div><button type="button" class="sk-pet-btn" aria-label="Paimon, teman kecil SaveTok" aria-controls="sk-pet-talk" aria-expanded="false"><img src="https://i.ibb.co/Fq4gbnY1/IMG-20261220-WA0012.png" alt=""><span class="sk-pet-fallback" hidden aria-hidden="true">✦</span></button>';
+  document.body.append(pet);
+  const petBtn = pet.querySelector('.sk-pet-btn'), petTalk = pet.querySelector('.sk-pet-talk');
+  let petLine = 0;
+  pet.querySelector('img').addEventListener('error', () => {
+    pet.classList.add('no-image');
+    pet.querySelector('img').hidden = true;
+    pet.querySelector('.sk-pet-fallback').hidden = false;
+  });
+  petBtn.addEventListener('click', () => {
+    const open = petTalk.classList.toggle('on');
+    petBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const lines = L === 'id'
+        ? ['Halo! Aku Paimon, teman kecilmu di SaveTok ✨', 'Mau unduh video? Tempel tautannya di atas!', 'Klik aku kapan saja kalau butuh teman!']
+        : ['Hi! I’m Paimon, your little SaveTok companion ✨', 'Ready to download? Paste a link above!', 'Tap me anytime if you need a little company!'];
+      petTalk.textContent = lines[petLine++ % lines.length];
+    }
+  });
   dlg.addEventListener('close', () => { dlg.innerHTML = ''; gate = false; });
 
   let page = 'main', am = 'in', CODES = [], gate = false;

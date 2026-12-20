@@ -16,6 +16,8 @@ Pilih **Pengaturan → Tema** untuk memakai tema hitam-putih, tema terinspirasi 
 
 Masuk atau buat profil lokal, lalu pilih **Ganti foto profil dari galeri** atau **Ganti banner**. Profil dan riwayat unduhan tersimpan di local storage browser dan tidak disinkronkan.
 
+Paimon tampil sebagai pet mengambang yang bisa diketuk untuk melihat pesan. Gambarnya dimuat dari tautan i.ibb.co yang diberikan pemilik proyek; koneksi internet diperlukan untuk menampilkannya.
+
 ## Privasi dan penggunaan
 
 Tautan TikTok dikirim ke API pihak ketiga TikWM untuk mengambil data unduhan. Situs ini tidak menyimpan media hasil unduhan. Gunakan hanya untuk konten milik sendiri atau yang sudah diizinkan, dan hormati ketentuan TikTok serta hak kreator.
