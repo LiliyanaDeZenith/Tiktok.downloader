@@ -135,13 +135,13 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 .sk-pet{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:140px;height:150px;pointer-events:none}
 .sk-pet-talk{position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:min(220px,70vw);padding:9px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);box-shadow:0 4px 18px #0002;font-size:13px;line-height:1.4;opacity:0;transform:translateY(5px);transition:opacity .18s,transform .18s;pointer-events:none}
 .sk-pet-talk.on{opacity:1;transform:none}
-.sk-pet-btn{position:relative;display:grid;place-items:center;width:140px;height:150px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;animation:sk-pet-float 2.8s ease-in-out infinite alternate}
+.sk-pet-btn{position:relative;display:grid;place-items:center;width:140px;height:150px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;animation:sk-pet-motion 2.8s ease-in-out infinite}
 .sk-pet-btn:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .sk-pet-btn img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .sk-pet-fallback{font-size:38px;color:var(--ac)}
 .sk-pet.no-image .sk-pet-fallback{display:block}
 .sk-pet.dragging .sk-pet-btn{animation:none;cursor:grabbing}
-@keyframes sk-pet-float{to{transform:translateY(-5px)}}
+@keyframes sk-pet-motion{0%,100%{transform:translateY(0) scale(.96)}50%{transform:translateY(-5px) scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.sk-pet-btn{animation:none}.sk-pet-talk{transition:none}}
 @keyframes sk-sheet{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes sk-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -167,7 +167,7 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 .btn{transition:transform .12s ease,opacity .2s}.btn:active:not(:disabled){transform:scale(.97)}
 #dxb{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}#dxb:hover,#dxb:active{transform:rotate(90deg)}
 #res .card{animation:sk-rise .5s cubic-bezier(.2,.8,.2,1) both}
-.hero>*{animation:sk-rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:4.7s}
+.hero>*{animation:sk-rise .35s cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){.sk-st,.sk-st *,.sk-st *::before,.sk-st *::after,.sk-vw *,.sk-vw *::after,.sk-adskip,.logo span,.hero>*,#res .card,#dxb,.btn,.sk-ban img{animation:none!important;transition:none!important}}
 html[data-skin=cloude]{--bg:#faf9f5;--card:#fff;--tx:#1f1e1d;--mut:#6f6e68;--bd:#e6e3d8;--ac:#c6613f;--ac-fg:#fff;color-scheme:light}
 html[data-skin=cloude][data-theme=dark]{--bg:#262624;--card:#30302e;--tx:#faf9f5;--mut:#a9a69c;--bd:#42413d;--ac:#d97757;--ac-fg:#fff;color-scheme:dark}
@@ -182,6 +182,31 @@ html[data-skin=ios][data-theme=dark]{--bg:#000;--card:#1c1c1e;--tx:#f2f2f7;--mut
 @media (prefers-color-scheme:dark){html[data-skin=ios]:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--tx:#f2f2f7;--mut:#98989d;--bd:#38383a;--ac:#0a84ff;--ac-fg:#fff;color-scheme:dark}}
 html[data-skin=ios] .card,html[data-skin=ios] .box,html[data-skin=ios] details{box-shadow:0 2px 12px rgba(0,0,0,.06)}
 html[data-skin=ios] .btn,html[data-skin=ios] input,html[data-skin=ios] textarea,html[data-skin=ios] select{border-radius:14px}
+html[data-skin=ios] body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif}
+html[data-skin=ios] .bar{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom-color:color-mix(in srgb,var(--bd) 65%,transparent)}
+html[data-skin=ios] .logo{font-size:22px;letter-spacing:-.04em}
+html[data-skin=ios] .hero{padding-top:38px;text-align:left}
+html[data-skin=ios] .hero>h1{font-size:clamp(30px,7vw,42px);letter-spacing:-.045em}
+html[data-skin=ios] .hero>.mut{font-size:16px}
+html[data-skin=ios] .box{padding:18px;border-radius:24px}
+html[data-skin=ios] .tabs{padding:4px;border-radius:13px;background:color-mix(in srgb,var(--bd) 48%,var(--bg));gap:4px}
+html[data-skin=ios] .tabs button{padding:9px 12px;border:0;border-radius:10px;color:var(--mut)}
+html[data-skin=ios] .tabs .on{background:var(--card);color:var(--tx);box-shadow:0 1px 4px #0002}
+html[data-skin=ios] #u,html[data-skin=ios] #ub{background:color-mix(in srgb,var(--bd) 32%,var(--bg));border-color:transparent;border-radius:14px}
+html[data-skin=ios] .btn{border-radius:999px}
+html[data-skin=ios] .btn.pri{background:#007aff;border-color:#007aff;color:#fff}
+html[data-skin=ios][data-theme=dark] .btn.pri{background:#0a84ff;border-color:#0a84ff}
+html[data-skin=ios] .card:not(.box){border-radius:22px}
+html[data-skin=ios] details{border-radius:16px}
+html[data-skin=ios] .feats div{border-radius:18px}
+html[data-skin=ios] dialog:not(.sk-st):not(.lx):not(.sk-vw){border:0;border-radius:24px}
+html[data-skin=ios] .sk-st{border:0;border-radius:26px 26px 0 0}
+html[data-skin=ios] .sk-st .sk-top{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+html[data-skin=ios] .sk-st .sk-g{color:#8e8e93}
+html[data-skin=ios] .sk-st .sk-row{min-height:54px}
+html[data-skin=ios] .sk-st .sk-btn{border-radius:14px;background:#007aff}
+html[data-skin=ios][data-theme=dark] .sk-st .sk-btn{background:#0a84ff}
+@media(max-width:600px){html[data-skin=ios] .wrap{padding-right:20px;padding-left:20px}html[data-skin=ios] .bar{padding-right:20px;padding-left:20px}html[data-skin=ios] .hero{margin-top:0}}
 html.sk-fade *{transition:background-color .4s ease,color .4s ease,border-color .4s ease!important}
 .sk-tile:before{content:"";position:absolute;top:8px;right:8px;z-index:1;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
 .sk-tile:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
@@ -755,8 +780,4 @@ dialog.lx .lx-tabs{display:none}`;
   }).observe(res, { childList: true });
 
 
-  if (!logged() && !dlg.open) {
-    gate = true;
-    show('auth', Object.keys(S.g('users', {})).length ? 'in' : 'up');
-  }
 })();
