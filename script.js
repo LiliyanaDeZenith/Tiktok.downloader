@@ -473,7 +473,9 @@ v.src = VIDEO_URL + '#t=0.001';
 v.muted = true;
 v.setAttribute('muted', '');
 v.autoplay = true;
+v.setAttribute('autoplay', '');
 v.loop = true;
+v.setAttribute('loop', '');
 v.playsInline = true;
 v.setAttribute('playsinline', '');
 v.preload = 'auto';
@@ -487,6 +489,10 @@ box.style.position = 'relative';
 box.appendChild(v);
 box.appendChild(tip);
 h.insertAdjacentElement('afterend', box);
+
+v.addEventListener('canplay', function () {
+  if (v.paused && v.muted) v.play().catch(function () {});
+}, { once: true });
 
 v.addEventListener('click', function () {
   v.muted = false;
