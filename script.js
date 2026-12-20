@@ -392,7 +392,6 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
       });
       document.body.appendChild(d);
     }
-
     var cs = getComputedStyle(document.body);
     var bg = cs.backgroundColor;
     if (clear(bg)) bg = getComputedStyle(document.documentElement).backgroundColor;
@@ -409,6 +408,7 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
       d.showModal();
     }
   }
+  window.__skOpenAI = openAI;
 
   function letters(s) {
     return (s || '').toLowerCase().replace(/[^a-z]/g, '');

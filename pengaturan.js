@@ -132,7 +132,7 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 .sk-ban.img{aspect-ratio:auto}.sk-ban.img img{height:auto}
 .sk-sic.sk-cl{background:#c6613f}.sk-cl .sk-i{width:24px;height:24px;color:#fff}
 .sk-dot{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
-.sk-pet{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:140px;height:150px;pointer-events:none}
+.sk-pet{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:20;width:140px;height:150px;pointer-events:none}
 .sk-pet-talk{position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:min(220px,70vw);padding:9px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);box-shadow:0 4px 18px #0002;font-size:13px;line-height:1.4;opacity:0;transform:translateY(5px);transition:opacity .18s,transform .18s;pointer-events:none}
 .sk-pet-talk.on{opacity:1;transform:none}
 .sk-pet-btn{position:relative;display:grid;place-items:center;width:140px;height:150px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -761,6 +761,34 @@ dialog.lx .lx-tabs{display:none}`;
 
   const gear = $('#dxb');
   if (gear) gear.onclick = () => show('main');
+  $('#nav-download').onclick = () => {
+    if (dlg.open) dlg.close();
+    const ai = document.getElementById('sk-ai-dlg');
+    if (ai && ai.open) ai.close();
+    scrollTo({ top: 0, behavior: 'smooth' });
+    $('#nav-download').classList.add('active');
+    $('#nav-download').setAttribute('aria-current', 'page');
+    ['nav-profile', 'nav-ai', 'nav-settings'].forEach((id) => {
+      document.getElementById(id).classList.remove('active');
+      document.getElementById(id).removeAttribute('aria-current');
+    });
+  };
+  $('#nav-profile').onclick = () => {
+    $('#nav-profile').classList.add('active');
+    ['nav-download', 'nav-ai', 'nav-settings'].forEach((id) => document.getElementById(id).classList.remove('active'));
+    if (logged()) show('prof');
+    else show('auth', 'in');
+  };
+  $('#nav-ai').onclick = () => {
+    $('#nav-ai').classList.add('active');
+    ['nav-download', 'nav-profile', 'nav-settings'].forEach((id) => document.getElementById(id).classList.remove('active'));
+    window.__skOpenAI();
+  };
+  $('#nav-settings').onclick = () => {
+    $('#nav-settings').classList.add('active');
+    ['nav-download', 'nav-profile', 'nav-ai'].forEach((id) => document.getElementById(id).classList.remove('active'));
+    show('main');
+  };
   const authBtn = $('#auth');
   authBtn.onclick = () => show(logged() ? 'main' : 'auth', 'in');
   const _refresh = refresh;
