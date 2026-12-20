@@ -133,14 +133,15 @@ dialog.lx .lx-card,dialog.lx .lx-prof,dialog.lx .lx-vid{border:0;border-bottom:1
 .sk-ban.img{aspect-ratio:auto}.sk-ban.img img{height:auto}
 .sk-sic.sk-cl{background:#c6613f}.sk-cl .sk-i{width:24px;height:24px;color:#fff}
 .sk-dot{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
-.sk-pet{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
-.sk-pet-talk{max-width:min(220px,70vw);margin:0 6px 8px;padding:9px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);box-shadow:0 4px 18px #0002;font-size:13px;line-height:1.4;opacity:0;transform:translateY(5px);transition:opacity .18s,transform .18s}
+.sk-pet{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:66px;height:70px;pointer-events:none}
+.sk-pet-talk{position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:min(220px,70vw);padding:9px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);box-shadow:0 4px 18px #0002;font-size:13px;line-height:1.4;opacity:0;transform:translateY(5px);transition:opacity .18s,transform .18s;pointer-events:none}
 .sk-pet-talk.on{opacity:1;transform:none}
-.sk-pet-btn{position:relative;display:grid;place-items:center;width:76px;height:76px;padding:0;overflow:hidden;border:1px solid var(--bd);border-radius:50%;background:var(--card);box-shadow:0 4px 18px #0003;cursor:pointer;pointer-events:auto;animation:sk-pet-float 2.8s ease-in-out infinite alternate}
+.sk-pet-btn{position:relative;display:grid;place-items:center;width:66px;height:70px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;animation:sk-pet-float 2.8s ease-in-out infinite alternate}
 .sk-pet-btn:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-.sk-pet-btn img{width:100%;height:100%;object-fit:cover}
+.sk-pet-btn img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .sk-pet-fallback{font-size:38px;color:var(--ac)}
 .sk-pet.no-image .sk-pet-fallback{display:block}
+.sk-pet.dragging .sk-pet-btn{animation:none;cursor:grabbing}
 @keyframes sk-pet-float{to{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.sk-pet-btn{animation:none}.sk-pet-talk{transition:none}}
 @keyframes sk-sheet{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
@@ -231,16 +232,66 @@ dialog.lx .lx-tabs{display:none}`;
   document.body.append(dlg);
   const pet = document.createElement('aside');
   pet.className = 'sk-pet';
-  pet.innerHTML = '<div id="sk-pet-talk" class="sk-pet-talk" role="status" aria-live="polite"></div><button type="button" class="sk-pet-btn" aria-label="Paimon, teman kecil SaveTok" aria-controls="sk-pet-talk" aria-expanded="false"><img src="https://i.ibb.co/Fq4gbnY1/IMG-20261220-WA0012.png" alt=""><span class="sk-pet-fallback" hidden aria-hidden="true">✦</span></button>';
+  pet.innerHTML = '<div id="sk-pet-talk" class="sk-pet-talk" role="status" aria-live="polite"></div><button type="button" class="sk-pet-btn" aria-label="Paimon; seret untuk pindahkan, ketuk untuk pesan" aria-controls="sk-pet-talk" aria-expanded="false"><img src="https://i.ibb.co/Fq4gbnY1/IMG-20261220-WA0012.png" alt="" draggable="false"><span class="sk-pet-fallback" hidden aria-hidden="true">✦</span></button>';
   document.body.append(pet);
   const petBtn = pet.querySelector('.sk-pet-btn'), petTalk = pet.querySelector('.sk-pet-talk');
   let petLine = 0;
+  const savedPetPosition = S.g('paimon-position', null);
+  const setPetPosition = (left, top, save = false) => {
+    left = Math.max(0, Math.min(window.innerWidth - pet.offsetWidth, left));
+    top = Math.max(0, Math.min(window.innerHeight - pet.offsetHeight, top));
+    pet.style.left = left + 'px'; pet.style.top = top + 'px';
+    pet.style.right = 'auto'; pet.style.bottom = 'auto';
+    if (save) S.s('paimon-position', { left, top });
+  };
+  if (savedPetPosition && Number.isFinite(savedPetPosition.left) && Number.isFinite(savedPetPosition.top))
+    setPetPosition(savedPetPosition.left, savedPetPosition.top);
+  let drag = null, suppressPetClick = false;
+  petBtn.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    const r = pet.getBoundingClientRect();
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: r.left, top: r.top, moved: false };
+    petBtn.setPointerCapture(e.pointerId);
+  });
+  petBtn.addEventListener('pointermove', (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+    drag.moved = true; pet.classList.add('dragging');
+    setPetPosition(drag.left + e.clientX - drag.x, drag.top + e.clientY - drag.y);
+  });
+  const finishPetDrag = (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    if (drag.moved) {
+      const r = pet.getBoundingClientRect();
+      setPetPosition(r.left, r.top, true);
+      pet.classList.remove('dragging');
+      suppressPetClick = true;
+    }
+    drag = null;
+  };
+  petBtn.addEventListener('pointerup', finishPetDrag);
+  petBtn.addEventListener('pointercancel', finishPetDrag);
+  petBtn.addEventListener('keydown', (e) => {
+    const delta = e.shiftKey ? 20 : 8;
+    const moves = { ArrowUp: [0, -delta], ArrowDown: [0, delta], ArrowLeft: [-delta, 0], ArrowRight: [delta, 0] };
+    if (!moves[e.key]) return;
+    e.preventDefault();
+    const r = pet.getBoundingClientRect(), [dx, dy] = moves[e.key];
+    setPetPosition(r.left + dx, r.top + dy, true);
+  });
+  window.addEventListener('resize', () => {
+    if (pet.style.left) {
+      const r = pet.getBoundingClientRect();
+      setPetPosition(r.left, r.top, true);
+    }
+  });
   pet.querySelector('img').addEventListener('error', () => {
     pet.classList.add('no-image');
     pet.querySelector('img').hidden = true;
     pet.querySelector('.sk-pet-fallback').hidden = false;
   });
   petBtn.addEventListener('click', () => {
+    if (suppressPetClick) { suppressPetClick = false; return; }
     const open = petTalk.classList.toggle('on');
     petBtn.setAttribute('aria-expanded', String(open));
     if (open) {

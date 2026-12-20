@@ -16,7 +16,7 @@ Pilih **Pengaturan → Tema** untuk memakai tema hitam-putih, tema terinspirasi 
 
 Masuk atau buat profil lokal, lalu pilih **Ganti foto profil dari galeri** atau **Ganti banner**. Profil dan riwayat unduhan tersimpan di local storage browser dan tidak disinkronkan.
 
-Paimon tampil sebagai pet mengambang yang bisa diketuk untuk melihat pesan. Gambarnya dimuat dari tautan i.ibb.co yang diberikan pemilik proyek; koneksi internet diperlukan untuk menampilkannya.
+Paimon tampil sebagai pet mengambang yang bisa diseret ke posisi lain dan diketuk untuk melihat pesan. Posisi tersimpan di browser. Gambarnya dimuat dari tautan i.ibb.co yang diberikan pemilik proyek; koneksi internet diperlukan untuk menampilkannya.
 
 ## Privasi dan penggunaan
 
