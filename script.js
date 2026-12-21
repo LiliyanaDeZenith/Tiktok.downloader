@@ -348,7 +348,7 @@ card=(d,c)=>{const E=_card(d,c);E.querySelector('.acts').insertAdjacentHTML('bef
   window.__skAi = true;
 
 
-  var AI_URL = 'https://nexus-sealyn-ai-deve-m9l5.bolt.host/';
+  var AI_URL = 'https://claude.ai/new';
   var DLG = 'sk-ai-dlg';
   var ITEM = 'sk-ai-item';
   var prevOverflow = '';
